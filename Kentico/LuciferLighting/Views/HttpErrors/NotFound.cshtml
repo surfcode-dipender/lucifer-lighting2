@@ -1,0 +1,57 @@
+﻿@using CMS.Helpers
+
+@{
+    ViewBag.Title = ResHelper.GetString("lucifer.notfound.heading");
+}
+
+<div class="container content-wrapper">
+    <div class="row">
+        <div class="not-found">
+            <div class="col-md-5 col-lg-4 col-lg-offset-1 sm-hidden xs-hidden">
+                <img class="img-responsive" alt="Page not found" src="@Url.Content("~/assets/img/404.jpg")">
+            </div>
+            <div class="col-md-7 col-lg-6">
+                <div class="not-found-content">
+                    <h2 class="">
+                        @ResHelper.GetString("lucifer.notfound.heading")
+                    </h2>
+                    <p>@ResHelper.GetString("Lucifer.NotFound.Message")</p>
+                    <p>
+                        @*@Html.Raw(ResHelper.GetStringFormat("Lucifer.NotFound.Instructions",
+                            Html.ActionLink(ResHelper.GetString("Lucifer.NotFound.Homepage"), "Index", "Home"),
+                            Html.ActionLink(ResHelper.GetString("Lucifer.NotFound.ContactUs"), "Index", "Contacts")))*@
+                    </p>
+                    <a href="@Url.Action("Index", "Home")" class="btn">
+                        @ResHelper.GetString("Lucifer.NotFound.GoHome")
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<style type="text/css">
+    .not-found {
+        width: 100%;
+        padding: 10% 0;
+    }
+
+        .not-found .col-md-5.col-lg-4.col-lg-offset-1.sm-hidden.xs-hidden, .not-found .col-md-7.col-lg-6 {
+            float: left;
+        }
+        .not-found h2 {
+            font-weight: bold;
+        }
+
+        .not-found .btn {
+            padding: .6rem 2rem;
+            cursor: pointer;
+            color: #08768C;
+            background: #fff;
+            border: 2px solid #08768C;
+            display: inline-block;
+            text-decoration: none;
+        }
+</style>

@@ -1,0 +1,28 @@
+﻿@using LuciferLighting.Models.InlineEditors
+@using LuciferLighting.Models.Widgets
+@using Kentico.PageBuilder.Web.Mvc
+@using LuciferLighting.Helpers
+@model LuciferLighting.Models.Widgets.ImageWidgetViewModel
+@if (Context.Kentico().PageBuilder().EditMode)
+{
+    Html.RenderPartial("InlineEditors/_ImageUploaderEditor", new ImageUploaderEditorViewModel
+    {
+        PropertyName = nameof(ImageWidgetProperties.ImageGuid),
+        HasImage = Model.Image != null,
+    });
+}
+@if (!String.IsNullOrEmpty(Model.ImageClickUrl))
+{
+    var target = Model.OpenInNewTab ? "_blank" : "";
+    <a href="@Model.ImageClickUrl" target="@target" class="@Model.ImageCssClass">
+        @Html.AttachmentImage(Model.Image, cssClassName: "img-responsive")
+    </a>
+}
+@if (String.IsNullOrEmpty(Model.ImageClickUrl))
+{
+    <div class="@Model.ImageCssClass">
+        @Html.AttachmentImage(Model.Image, cssClassName: "img-responsive")
+    </div>
+}
+
+

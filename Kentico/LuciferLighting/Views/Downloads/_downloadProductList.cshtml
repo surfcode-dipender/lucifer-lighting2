@@ -1,0 +1,96 @@
+﻿@using CMS.Helpers;
+@model LuciferLighting.Models.CommonProductModel
+
+@{
+    var absoluteUri = CMSHttpContext.Current.Request.Url.AbsoluteUri;
+}
+<div class="download-pagination">
+    <div class="gallery-pagination text-right">
+        <span class="mleft20"><b>@Model.TotalProducts @ResHelper.GetString("lucifer.download.productfoundtext")</b></span>
+        @Html.Action("Paging", "Paging", new { totalRecords = Model.TotalProducts, queryString= absoluteUri })        
+    </div>
+</div>
+<div class="download-filter">
+    <form method="post" action="/Downloads/downloadSelectedFiles">
+        <input type="hidden" id="hdnSelectedNodeIds" name="selectedItems" />
+        <a class="link-disable float-left"><i class="zmdi zmdi-download"></i>@ResHelper.GetString("lucifer.download.selectedtext")</a>
+        <input type="submit" id="btnDownloadFiles" value="Download" class="display-none" />
+    </form>
+    <a class="clearAllCheckbox cursorpointer"><i class="zmdi zmdi-close"></i>@ResHelper.GetString("lucifer.download.clearalltext")</a>
+</div>
+<div class="table-spec">
+    <ul>
+        <li>@ResHelper.GetString("lucifer.download.specsheetstext")</li>
+        <li>@ResHelper.GetString("lucifer.download.installguide")</li>
+        <li>@ResHelper.GetString("lucifer.download.photometry")</li>
+    </ul>
+</div>
+<div class="download-table">
+    <table class="hscroll">
+
+        @if (Model != null)
+        {
+            foreach (var item in Model.CProductVM)
+            {
+                <tr>
+                    <td>
+                        <div class="table-image-box">
+                            @if (!string.IsNullOrEmpty(item.ProductImage))
+                            {
+                                <img src="@item.ProductImage" alt="@item.Name">
+                            }
+                            else
+                            {
+                                <img src="@Url.Content("/assets/img/table-img.jpg")" alt="@item.Name">
+                            }
+                            <div class="table-image-txt">
+                                <h6>@item.Name</h6>
+                                <span>@item.FilterOptions</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.ProductSpecSheet))
+                        {
+                            <input id="id1_@item.FilterOptions" type="checkbox" class="productDownloadDocument" data-content="@item.ProductSpecSheet" data-nodeid="@item.SpecSheetNodeId">
+                        }
+                        else
+                        {
+                            <input id="id1_@item.FilterOptions" type="checkbox" class="productDownloadDocument" disabled="disabled" data-content="@item.ProductSpecSheet" data-nodeid="@item.SpecSheetNodeId">
+                        }
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.ProductInstallGuide))
+                        {
+                            <input id="id2_@item.FilterOptions" type="checkbox" class="productDownloadDocument" data-content="@item.ProductInstallGuide" data-nodeid="@item.InstallGuideNodeId">
+                        }
+                        else
+                        {
+                            <input id="id2_@item.FilterOptions" type="checkbox" class="productDownloadDocument" disabled="disabled" data-content="@item.ProductInstallGuide" data-nodeid="@item.InstallGuideNodeId">
+                        }
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.ProductPhotometry))
+                        {
+                            <input id="id3_@item.FilterOptions" type="checkbox" class="productDownloadDocument" data-content="@item.ProductPhotometry" data-nodeid="@item.PhotometryNodeId">
+                        }
+                        else
+                        {
+                            <input id="id3_@item.FilterOptions" type="checkbox" class="productDownloadDocument" disabled="disabled" data-content="@item.ProductPhotometry" data-nodeid="@item.PhotometryNodeId">
+                        }
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="3">
+                    <div id="NoResultFound">
+                        @ResHelper.GetString("common.noresultfound")
+                    </div>
+                </td>
+            </tr>
+        }
+    </table>
+</div>

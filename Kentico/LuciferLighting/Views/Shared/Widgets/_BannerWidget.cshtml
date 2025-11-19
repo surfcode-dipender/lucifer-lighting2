@@ -1,0 +1,68 @@
+﻿@using LuciferLighting.Models.InlineEditors
+@using LuciferLighting.Models.Widgets
+@using Kentico.PageBuilder.Web.Mvc
+@using LuciferLighting.Helpers
+@model LuciferLighting.Models.Widgets.BannerWidgetViewModel
+@if (Context.Kentico().PageBuilder().EditMode)
+{
+    Html.RenderPartial("InlineEditors/_ImageUploaderEditor", new ImageUploaderEditorViewModel
+    {
+        PropertyName = nameof(BannerWidgetProperties.ImageGuid),
+        HasImage = Model.Image != null,
+    });
+}
+@{
+    var clickURL = Model.ImageClickUrl;
+    var target = Model.OpenInNewTab ? "_blank" : "";
+    var bGPositionH = Model.BGPositionH;
+    var bGPositionV = Model.BGPositionV;
+    var bGMobileSize = Model.BGMobileSize;
+    var bGColor = Model.BGColor;
+    var height = Model.Height + "px";
+    var title = Model.Title;
+    var titleFontSize = Model.TitleFontSize;
+    var mobileTitleFontSize = Model.MobileTitleFontSize;
+    var subTitle = Model.SubTitle;
+    var subTitleFontSize = Model.SubTitleFontSize;
+    var mobileSubTitleFontSize = Model.MobileSubTitleFontSize;
+    var fullWidth = Model.FullWidth ? "full-width-text-image" : "";
+    var txtOnlyBanner = Model.TxtOnlyBanner ? "txt-only-banner" : "";
+    var attachementURL = Html.GetAttachmentPath(Model.Image);
+    var textPosition = Model.TextPosition;
+    var ccsClass = Model.ImageCssClass;
+    var restrictTextOver = Model.RestrictTextOver ? "widget-right-image" : "";
+    var addleftGap = Model.AddLeftGap ? "ml-0 ml-md-2" : "";
+    var addrightGap = Model.AddRightGap ? "mr-0 mr-md-2" : "";
+    var customCssClass = Model.ImageCssClass;
+}
+
+
+
+
+@if (Model.FullWidth)
+{
+    <a href="@clickURL" class="txt-overflow-image full-width-banner @addleftGap @addrightGap @bGMobileSize @txtOnlyBanner  " style="background-color:@bGColor;">
+        <div class="row no-gutters">
+            <div class=" mb-4 col-12 col-md-5 @textPosition @restrictTextOver">
+                <h2 class="@titleFontSize @mobileTitleFontSize">@title</h2>
+                <p class="@subTitleFontSize @mobileSubTitleFontSize">@Html.Raw(subTitle)</p>
+            </div>
+            <div class="col-12 col-md-7">
+                <img src="@attachementURL" alt="@title" class="img-responsive" />
+            </div>
+        </div>
+    </a> 
+}
+else
+{
+    <a href="@clickURL" class="txt-overflow-image @fullWidth @addleftGap @addrightGap @bGMobileSize @txtOnlyBanner  " style="background:url(@attachementURL) no-repeat scroll @bGPositionH @bGPositionV @bGColor; height: @height;">
+        <div class="widget-image-text @textPosition @restrictTextOver">
+            <h2 class="@titleFontSize @mobileTitleFontSize">@title</h2>
+            <p class="@subTitleFontSize @mobileSubTitleFontSize">@Html.Raw(subTitle)</p>
+        </div>
+    </a>
+}
+
+
+
+

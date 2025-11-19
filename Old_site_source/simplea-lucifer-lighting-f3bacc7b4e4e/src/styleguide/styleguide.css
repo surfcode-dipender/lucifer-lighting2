@@ -1,0 +1,133 @@
+//
+// styleguide.css
+// ---------------------------------------------------------------------
+
+html { 
+}
+
+body {
+	background: #fff !important;
+	margin: 50px auto 0;
+	max-width: 960px;
+}
+
+div.sg-shortcuts {
+	display: inline-block;
+	position: relative;
+	vertical-align: top;
+	width: 20%;
+}
+
+#tableOfContents {
+	border: 1px solid #DDD;
+	box-shadow: 0 0 4px #DDD;
+	font-family: 'Helvetica Neue', 'Arial', sans-serif !important;
+	margin-top: 46px;
+	position: fixed;
+	background: #F8F8F8;
+	padding: 10px 25px 0px 5px;
+}
+
+#tableOfContents ul {
+	padding-left: 15px;
+}
+
+#tableOfContents > ul > li {
+	list-style-type: none;
+	margin-bottom: 10px;
+}
+
+#tableOfContents > ul > li > a {
+	color: #000;
+	font-size: 15px;
+	font-weight: normal;
+	text-decoration: none !important;
+}
+
+#tableOfContents > ul > li > ul {
+	padding-bottom: 5px;
+	padding-top: 5px;
+}
+
+#tableOfContents > ul > li > ul > li {
+	list-style-type: none;
+	margin-bottom: 3px;
+}
+
+#tableOfContents > ul > li > ul > li > a {
+	color: #000;
+	font-size: 15px;
+	font-weight: normal;
+	text-decoration: none !important;
+}
+
+#tableOfContents ul li a:hover {
+	color: grey;
+}
+
+div.sg-content {
+	display: inline-block;
+	margin-left: 9%;
+	width: 70%;
+	padding-bottom: 100px;
+}
+
+#tableOfContents a, pre {
+	-webkit-text-stroke: 0;
+}
+
+.sg-heading, .sg-description p {
+	
+	color: #444;
+	font-family: 'Helvetica Neue', 'Arial', sans-serif !important;
+	-webkit-text-stroke: 0;
+}
+
+h1.sg-heading {
+	margin-top: 40px;
+}
+
+h1:first-child, h3:first-child {
+	margin-top: 0;
+}
+
+h2.sg-heading {
+	font-style: italic;
+}
+
+.sg-section {
+	border-bottom: 1px solid #bbb;
+	padding-bottom: 5px;
+}
+
+.sg-example-wrapper {
+	border: 1px solid #ddd;
+	box-shadow: 0 0 4px #ddd;
+}
+
+.sg-example {
+	padding: 15px 30px;
+}
+
+.sg-code {
+	background: #f8f8f8;
+	border-top: 1px solid #ddd;
+	padding: 15px 30px;
+	text-align: left;
+}
+
+.sg-code pre {
+	margin: 0;
+}
+
+.sg-color-swatch-wrapper p {
+	padding-top: 4px;
+}
+
+.sg-color-swatch {
+	border-radius: 3px;
+	float: left;
+	height: 25px;
+	margin-right: 10px;
+	width: 25px;
+}

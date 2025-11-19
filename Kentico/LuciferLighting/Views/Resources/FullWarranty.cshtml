@@ -1,0 +1,41 @@
+﻿@*@model CMS.DocumentEngine.Types.Lucifer.GenericContent
+    @using Kentico.Web.Mvc
+    @using Kentico.PageBuilder.Web.Mvc
+    @using CMS.Helpers
+    @{
+        ViewBag.Title = "Lucifer - Warranty";
+        var breadcrumb = string.IsNullOrEmpty(Model.Title) ? ResHelper.GetString("common.resources") + "/" + ResHelper.GetString("common.fullwarranty") : Model.Title;
+    }
+
+
+    <div class="page-title mt">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="section-title">
+                        <h3>@breadcrumb</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="title-bdr">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="press-area">
+        <div class="container">
+            <div class="col-xs-12">
+                @Html.Kentico().EditableArea("editableArea2")
+            </div>
+        </div>
+    </div>*@
+@using Kentico.PageBuilder.Web.Mvc
+
+<div class="row @Model.Properties.Theme">
+    <div class="col-md-12">
+        @Html.Kentico().WidgetZone()
+    </div>
+</div>

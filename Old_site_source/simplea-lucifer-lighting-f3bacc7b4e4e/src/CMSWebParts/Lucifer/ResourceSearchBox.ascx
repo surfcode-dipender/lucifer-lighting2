@@ -1,0 +1,8 @@
+<%@ Control Language="C#" AutoEventWireup="true"
+    Inherits="CMSWebParts_Lucifer_ResourceSearchBox" CodeFile="~/CMSWebParts/Lucifer/ResourceSearchBox.ascx.cs" %>
+<asp:Panel ID="pnlSearch" runat="server" DefaultButton="btnImageButton" CssClass="searchBox" EnableViewState="false">
+    <cms:CMSTextBox ID="txtWord" runat="server" EnableViewState="false"  MaxLength="1000" />
+    <cms:CMSButton ID="btnSearch" runat="server" OnClick="btnSearch_Click" EnableViewState="false" />
+    <asp:ImageButton ID="btnImageButton" runat="server" Visible="false" OnClick="btnImageButton_Click"
+        EnableViewState="false" />
+</asp:Panel>

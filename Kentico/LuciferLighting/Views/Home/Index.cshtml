@@ -1,0 +1,61 @@
+﻿@model LuciferLighting.Models.HomeViewModel
+@using Kentico.Web.Mvc
+@using Kentico.PageBuilder.Web.Mvc
+@section styles
+{
+    @* Includes stylesheets necessary for page builder functionality *@
+    @Html.Kentico().PageBuilderStyles()
+}
+
+@section scripts
+{
+    @* Includes scripts necessary for page builder functionality *@
+    @Html.Kentico().PageBuilderScripts()
+}
+@{
+    ViewBag.Title = Model.DocumentName;
+}
+<div class="main-slide mt">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="slide-main-active">
+                    @Html.Kentico().EditableArea("imageslider")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="home-bottom-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 pright-7">
+                <div class="home-bottom-left">
+                   @Html.Kentico().EditableArea("imagebotton1Area")
+                    <div class="row">
+                        <div class="col-md-6 pright-7">
+                                @Html.Kentico().EditableArea("imagebotton2Area")
+                        </div>
+                        <div class="col-md-6 pleft-7">
+                                @Html.Kentico().EditableArea("imagebotton3Area")
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 pleft-7">
+                <div class="home-right-image">
+                   @Html.Kentico().EditableArea("imagebotton4Area")
+                </div>
+            </div>
+        </div>
+        <section class="home-bottom-text-area">
+            <div class="row">
+                <div class="col-12">
+                    @Html.Kentico().EditableArea("imagebotton5Area")
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

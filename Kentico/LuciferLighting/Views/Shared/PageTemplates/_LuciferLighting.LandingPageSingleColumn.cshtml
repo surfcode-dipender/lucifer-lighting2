@@ -1,0 +1,35 @@
+﻿@using Kentico.Forms.Web.Mvc.Widgets
+@using LuciferLighting.Models.PageTemplates
+@using Kentico.PageBuilder.Web.Mvc
+
+@model Kentico.PageBuilder.Web.Mvc.ComponentViewModel<LandingPageSingleColumnProperties>
+
+    @{
+        Layout = "~/Views/Shared/_GenericPageLayout.cshtml";
+        //var parentNodeName = string.Empty;
+        //if (!string.IsNullOrEmpty(Model.Page.Parent.NodeName))
+        //{
+        //    parentNodeName = Model.Page.Parent.NodeName + "/";
+        //}
+        ViewBag.Title = Model.Page.NodeName;
+    }
+
+    <div class="divGenericTemplate">
+        <header class="header">
+            @*<div class="stripe @Model.Properties.HeaderColorCssClass"> </div>*@
+            @*@if (Model.Properties.ShowLogo)
+            {*@
+                <div class="header-row">
+                    <div class="container">
+                        <div class="col-md-12 logo">
+                            <h3 class="logo">@Model.Page.NodeName.ToUpper()</h3>
+                        </div>
+                    </div>
+                </div>
+            @*}*@
+        </header>
+        <div class="container content-wrapper">
+            @Html.Kentico().EditableArea("top")
+        </div>
+        
+    </div>

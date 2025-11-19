@@ -1,0 +1,18 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/Kentico/BlankSite/Views/web.config
+/Kentico/packages
+/Kentico/Lib
+/Kentico/.vs/LuciferLighting/v15/Server/sqlite3
+/Kentico/LuciferLighting/obj/Debug
+/Kentico/CMS/LuciferLighting/media/Graphics
+/Kentico/LuciferLighting/LuciferLighting/media/Graphics
+/Kentico/CMS/Old_App_Code/CMSClasses/Pages/Lucifer
+/Kentico/LuciferLighting/LuciferLighting.sln
+/Kentico/LuciferLighting/bin/
+/Kentico/.vs/LuciferLighting/v15/
+
+/Kentico/.vs/LuciferLighting/DesignTimeBuild/.dtbcache
+/Kentico/LuciferCustom

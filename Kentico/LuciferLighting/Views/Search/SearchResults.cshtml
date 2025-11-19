@@ -1,0 +1,102 @@
+﻿@model LuciferLighting.Models.SearchViewModel
+@using CMS.Helpers
+
+@{
+    var resource = ""; var project = ""; var  media=""; var product = "";
+    var currentTab = TempData["CurrentTab"];
+    if (currentTab!=null)
+    {
+        if (currentTab.ToString() == "resource")
+        {
+            resource = "show active";
+        }
+        else if (currentTab.ToString() == "project")
+        {
+            project = "show active";
+        }
+        else if (currentTab.ToString() == "media")
+        {
+            media = "show active";
+        }
+        else
+        {
+            product = "show active";
+        }
+    }
+    else
+    {
+        product = "show active";
+    }
+    string sCurrentValue = Request.QueryString["currenttab"];
+    string pageValue = Request.QueryString["page"];
+    var queryString = Request.Url.Query;
+    //Modify your querystring value
+    //string newvalue = sCurrentValue + ",4,5";
+    //Repalce old value with new value
+    var productURL = "/Search-Results"+queryString.Replace("&currenttab=" + sCurrentValue, "").Replace("&page="+ pageValue, "");
+
+    if (TempData["CurrentTab"] == null || TempData["CurrentTab"].ToString() == "null") { productURL = "#product"; }
+}
+
+<!--  section title start -->
+<div class="page-title mt">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="section-title">
+                    <h6>@ResHelper.GetString("common.searchresults")</h6>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="title-bdr">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--  section title end -->
+<!--  Search results area start -->
+<div class="search-results-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="search-results-menu">
+                    <ul class="nav" id="myTab" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link @product" id="product-tab" data-toggle="tab" href="@productURL" role="tab" aria-controls="product" aria-selected="true">@ResHelper.GetString("common.PRODUCTS").ToUpper() (<span>@Model.ProductCount</span>)</a>
+                        </li>
+                        <li class="nav-item @project">
+                            <a class="nav-link" id="project-tab" data-toggle="tab" href="#project" role="tab" aria-controls="project" aria-selected="false">@ResHelper.GetString("common.projects").ToUpper() (<span>@Model.GalleryCount</span>)</a>
+                        </li>
+                        <li class="nav-item @resource">
+                            <a class="nav-link" id="resourse-tab" data-toggle="tab" href="#resourse" role="tab" aria-controls="resourse" aria-selected="false">@ResHelper.GetString("common.resources").ToUpper() (<span>@Model.ResourceCount</span>)</a>
+                        </li>
+                        @*<li class="nav-item @media">
+            <a class="nav-link" id="media-tab" data-toggle="tab" href="#media" role="tab" aria-controls="media" aria-selected="false">MEDIA (<span>@Model.MediaCount</span>)</a>
+        </li>*@
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-results">
+            <div class="tab-content" id="myTabContent">
+                <div class="tab-pane fade  @product" id="product" role="tabpanel" aria-labelledby="product-tab">
+                    @{Html.RenderPartial("_AllProducts", Model);}
+                </div>
+                <div class="tab-pane fade @project" id="project" role="tabpanel" aria-labelledby="project-tab">
+                    @{Html.RenderPartial("_AllProjects", Model);}
+                </div>
+                <div class="tab-pane fade @resource" id="resourse" role="tabpanel" aria-labelledby="resourse-tab">
+                    @{Html.RenderPartial("_AllResources", Model);}
+                </div>
+                <div class="tab-pane fade @media" id="media" role="tabpanel" aria-labelledby="media-tab">
+                    @{Html.RenderPartial("_AllMedia", Model);}
+                </div>
+            </div>
+            </div>
+    </div>
+</div>
+<!--  Search results area end -->

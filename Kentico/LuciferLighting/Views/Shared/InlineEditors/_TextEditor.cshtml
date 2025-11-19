@@ -1,0 +1,12 @@
+﻿@model LuciferLighting.Models.Widgets.InlineEditors.TextEditorViewModel
+@using Kentico.PageBuilder.Web.Mvc
+@using Kentico.Web.Mvc
+@using (Html.Kentico().BeginInlineEditor("text-editor", Model.PropertyName,
+    new
+    {
+        @class = "text-editor",
+        data_enable_formatting = Model.EnableFormatting.ToString()
+    }))
+{
+    @Html.Raw(Model.Text)
+}

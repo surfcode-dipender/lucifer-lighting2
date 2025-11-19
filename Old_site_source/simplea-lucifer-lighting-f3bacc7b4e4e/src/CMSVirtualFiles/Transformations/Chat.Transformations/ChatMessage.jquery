@@ -1,0 +1,53 @@
+﻿<div class="ChatMessage">
+{{if System}}
+	<span class="System">${LastModified.toLocaleTimeString()}:
+	<span class="Message System{{if (System == 7) || (System == 10)}} Greeting{{/if}}"> ${MessageText}</span> </span>
+{{else}}
+	{{if RejectMessage}}
+        	<div class="RejectButton">
+                	<a href="#" onclick="${RejectMessage}">
+                        	<img src='{%GetImageUrl("CMSModules/CMS_Chat/reject.png")|(user)administrator|(hash)73b6edbff9328aaa9ed329c714c72902f2eb0874e4e9fd3eb82d11e5d3151007%}' alt="{$chat.rejectmessage$}" title="{$chat.rejectmessage$}" width="8px" height="8px"/>
+                	</a>
+        	</div>
+        {{/if}}
+  	<span class="PostedTime">${PostedTime.toLocaleTimeString()}</span>
+        {{if Modified}}
+        	<span class="Modified">({$chat.messagemodified$} ${LastModified.toLocaleTimeString()})</span>
+        {{/if}}
+        
+        {{if (Whisper && !IsOneOnOne)}}
+        	<span class="Whisper">
+                <strong>
+                	{{if SelectRecipient}}
+                		{$chat.from$} 
+                         <a href="#" onclick="${SelectRecipient}">${Nickname}</a>   
+                     {{else}}
+                        {$chat.to$}
+                          {{if (SelectPrevRecipient)}}
+                             <a href="#" onclick="${SelectPrevRecipient}">${Recipient}</a>
+                          {{else}}
+                              ${Recipient}
+                          {{/if}}
+                     {{/if}}
+                </strong>
+                        	
+        {{else}}
+        	<strong>
+                	{{if (SelectRecipient && !IsOneOnOne)}}
+                        	<a href="#" onclick="${SelectRecipient}">${Nickname}</a>
+                        {{else}}
+                        	${Nickname}
+                        {{/if}}
+                </strong>
+        {{/if}}:
+        {{if Rejected}}
+        	<span class="Rejected">{$chat.messagerejected$}</span>
+        {{else}}
+        	<span class="Message">${MessageText}</span>
+        {{/if}}
+        
+        {{if (Whisper && !IsOneOnOne)}}
+        	</span>
+        {{/if}}
+{{/if}}
+</div>

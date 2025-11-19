@@ -1,0 +1,9 @@
+﻿<%@ Control Language="C#" AutoEventWireup="true" Inherits="CMS.Controls.CMSTransformation" %><%@ Register TagPrefix="cms" Namespace="CMS.Controls" Assembly="CMS.Controls" %>
+<%@ Register TagPrefix="cc1" Namespace="CMS.Controls" Assembly="CMS.Controls" %><img data-for="0" class="fullsize" src="<%# LuciferImageResizer(Eval<string>("FullSize"), "905", "700", "max") %>" />
+<img data-for="1" class="fullsize" src="<%# CMSContext.CurrentUser.PreferredCultureCode == "en-GB" ? LuciferImageResizer(Eval<string>("SchematicInt"), "905", "700", "max") : LuciferImageResizer(Eval<string>("SchematicDom"), "905", "700", "max") %>" />
+<%# Eval<string>("AdditionalPhoto1") != "" ? "<img class='fullsize' src='" + LuciferImageResizer(Eval<string>("AdditionalPhoto1"), "905", "700", "max") + "' />" : "" %>
+<%# Eval<string>("AdditionalPhoto2") != "" ? "<img class='fullsize' src='" + LuciferImageResizer(Eval<string>("AdditionalPhoto2"), "905", "700", "max") + "' />" : "" %>
+<%# Eval<string>("AdditionalPhoto3") != "" ? "<img class='fullsize' src='" + LuciferImageResizer(Eval<string>("AdditionalPhoto3"), "905", "700", "max") + "' />" : "" %>
+<%# Eval<string>("AdditionalPhoto4") != "" ? "<img class='fullsize' src='" + LuciferImageResizer(Eval<string>("AdditionalPhoto4"), "905", "700", "max") + "' />" : "" %>
+<%# Eval<string>("AdditionalPhoto5") != "" ? "<img class='fullsize' src='" + LuciferImageResizer(Eval<string>("AdditionalPhoto5"), "905", "700", "max") + "' />" : "" %>
+<%# Eval<string>("AdditionalPhoto6") != "" ? "<img class='fullsize' src='" + LuciferImageResizer(Eval<string>("AdditionalPhoto6"), "905", "700", "max") + "' />" : "" %><cc1:CMSEditModeButtonEditDelete runat="server" id="btnEditDeleteAutoInsert" Path='<%# Eval("NodeAliasPath") %>' AddedAutomatically="True" EnableByParent="True"   />

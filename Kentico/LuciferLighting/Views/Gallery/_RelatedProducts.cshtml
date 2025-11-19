@@ -1,0 +1,38 @@
+﻿@using CMS.Helpers;
+
+@model List<LuciferLighting.Models.RelatedProductViewModel>
+
+@*Static Products*@
+@{ 
+    if (Model.Count > 0)
+    {
+        <div class="row">
+            <div class="col-md-12">
+                <div class="recent-gallery">
+                    <h6>@ResHelper.GetString("common.productsused")</h6>
+                    <div class="row">
+                        @foreach (var item in Model)
+                        {
+                            <div class="col-lg-4 col-6">
+                                <a href="@item.AliasPath" class="product-single">
+                                    <h5>@item.ProductName</h5>
+                                    @if (!string.IsNullOrEmpty(item.Image))
+                                    {
+                                        <img src="@item.Image" alt="@item.ProductName">
+                                    }
+                                    else
+
+                                    {
+                                        <img src="@Url.Content("/assets/img/product-img.png")" alt="@item.ProductName">
+                                    }
+                                    <p>@Html.Raw(item.Description)</p>
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+

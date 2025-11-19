@@ -1,0 +1,13 @@
+﻿@using LuciferLighting.Models.Sections
+@using Kentico.PageBuilder.Web.Mvc
+
+@model Kentico.PageBuilder.Web.Mvc.ComponentViewModel<ThemeSectionProperties>
+
+<div class="row row--with-cols-padding @Model.Properties.Theme no-gutters">
+    <div class="col-md-6">
+        @Html.Kentico().WidgetZone()
+    </div>
+    <div class="col-md-6">
+        @Html.Kentico().WidgetZone()
+    </div>
+</div>

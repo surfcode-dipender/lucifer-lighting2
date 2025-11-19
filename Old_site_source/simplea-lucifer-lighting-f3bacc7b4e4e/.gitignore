@@ -1,0 +1,77 @@
+# -------
+# Windows
+# -------
+
+# Windows Thumbnail Cache
+# http://en.wikipedia.org/wiki/Windows_thumbnail_cache
+Thumbs.db
+
+
+# -------------
+# Visual Studio
+# -------------
+
+# Solution User Options
+*.suo
+
+# Project User Options
+*.user
+
+# Build Directories
+bin/
+obj/
+
+# .webinfo files are user-specific mappings for project endpoints
+# http://support.microsoft.com/kb/830611
+*.webinfo
+
+
+# ---------
+# ReSharper
+# ---------
+
+# Cache Folders
+_ReSharper.*
+
+
+# ----------------
+# Project-Specific
+# ----------------
+
+# put your project-specific ignore statements here
+
+# Override ignore for /bin for Kentico /bin directory
+!src/bin
+
+# Ignore the NANT build artifacts and logs
+src/tools/ConfigTransformationToolv1.2/logs*
+src/_buildArtifacts
+
+# Ignore Webworkbench plugin config
+*.mswwsettings
+
+# Ignore various Kentico App_Data folders
+src/App_Data/Persistent
+src/App_Data/CMSTemp
+src/App_Data/CMSModules/WebFarm
+src/App_Data/CMSModules/SmartSearch
+src/App_Data/CMSModules/DeviceProfile/logFiftyOne.txt
+
+# Ignore media library and uploaded files
+src/LuciferLighting/media
+src/LuciferLighting/files
+src/CMSFiles
+
+# Ignore compiled stylesheets
+src/CMSVirtualFiles/CSSStylesheets/lucifer-base.css
+
+# NPM
+node_modules/
+npm-debug.log
+
+# Client-side app build artifacts
+src/public/dist
+src/public/tmp
+src/scripts
+src/.vs/
+src/LuciferLighting/BizFormFiles/

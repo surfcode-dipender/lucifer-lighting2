@@ -1,0 +1,47 @@
+@model CMS.DocumentEngine.Types.Lucifer.CustomizedTextContent
+@using CMS.Helpers
+@{
+    ViewBag.Title = @Model.Title;    
+}
+
+<!--  section title start -->
+<div class="page-title mt">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="section-title">
+                    <h1>@Model.Title</h1>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="title-bdr">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--  section title end -->
+<!--  press area start -->
+<div class="press-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                @{
+                    if (Model != null && !string.IsNullOrEmpty(Model.BodyText))
+                    {
+                        @Html.Raw(Model.BodyText)
+                    }
+                    else
+                    {
+                        <div id="NoResultFound">
+                            @ResHelper.GetString("common.noresultfound")
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<!--  press area end -->

@@ -1,0 +1,337 @@
+﻿//
+// header.less
+// ---------------------------------------------------------------------
+
+
+header {
+    @vertical-border-color: #c3c4c6;
+
+    & {
+        background-color: #fff;
+        box-shadow: 0 0 6px #19191A;
+        height: 52px;
+        // margin-bottom: 20px;
+    }
+
+    .border-dotted--blue {
+        display: none;
+    }
+
+    .headerWraper {
+        display: inline-table;
+        width: 100%;
+    }
+
+    .logoWrapper {
+        display: inline-table;
+        padding-right: 47px;
+        position: relative;
+        vertical-align: top;
+        width: 12%;
+
+        img.logo {
+            margin-top: 15px;
+            margin-bottom: 14px;
+        }
+    }
+
+    .headerContents {
+        display: inline-table;
+        line-height: 29px;
+        width: 87%;
+
+        .navBar {
+
+            & {
+                // Removes white space spacing between inline-block elements
+                font-size: 0;
+            }
+
+            nav {
+
+                ul {
+
+                    & {
+                        display: table;
+                        width: 100%;
+                        margin-bottom: 0;
+                        padding-left: 0;
+                    }
+
+                    li {
+
+                        & {
+                            display: table-cell;
+                            list-style: none;
+                            text-align: center;
+                            vertical-align: middle;
+                            border-right: 1px solid @vertical-border-color;
+                            border-bottom: none;
+                            border-top: none;
+                            color: rgb(35, 31, 32);
+                        }
+
+                        &:first-child {
+                            border-left: 1px solid @vertical-border-color;
+                        }
+
+                        &:last-child {
+                            border-right: none;
+                        }
+
+                        a {
+                            color: #231f20;
+                            display: block;
+                            font-size: 12px;
+
+                            &:hover, &.current {
+                                padding: 11px 0px 12px;
+                                background: #bec0c2; /* For browsers that do not support gradients */
+                                background: -webkit-linear-gradient(#fbfbfb, #bec0c2); /* For Safari 5.1 to 6.0 */
+                                background: -o-linear-gradient(#fbfbfb, #bec0c2); /* For Opera 11.1 to 12.0 */
+                                background: -moz-linear-gradient(#fbfbfb, #bec0c2); /* For Firefox 3.6 to 15 */
+                                background: linear-gradient(#fbfbfb, #bec0c2);
+                            }
+                        }
+                    }
+                }
+            }
+
+            .search-box, .localize-box {
+                display: block;
+                height: 52px;
+                vertical-align: top;
+            }
+
+
+            .search-box {
+                @top-padding: 7px;
+
+                & {
+                    position: relative;
+                    width: 161px;
+                    padding-top: @top-padding;
+                }
+
+                input {
+                    background-color: #e6e7e8;
+                    border: none;
+                    border-radius: 0;
+                    color: #666;
+                    float: left;
+                    font-family: @din-reg;
+                    font-size: 11px;
+                    margin: 7px 0 0 7px;
+                    padding: 0 24px 0 6px;
+                    height: 24px;
+                    width: 154px;
+
+                    &:focus {
+                        border-color: @color-luciferBlue;
+                    }
+                }
+
+                a.search-icon {
+                    background: url('@{media-path}Global Images/search-icon.png');
+                    cursor: pointer;
+                    display: block;
+                    height: 15px;
+                    right: 3px;
+                    position: absolute;
+                    top: 12px + @top-padding;
+                    width: 15px;
+
+
+                    &:hover, &.current {
+                        padding: 0 !important;
+                    }
+                }
+            }
+
+            .localize-box {
+
+                & {
+                    padding-top: 10px;
+                    position: relative;
+                }
+            }
+        }
+    }
+
+    .megaMenuWrapper {
+
+        & {
+            position: relative;
+        }
+
+        .mega-menu {
+            background: url('@{media-path}Global Images/mega-menu-bg.png');
+            background-repeat: repeat-x;
+            background-size: 100% 100%;
+            height: 0;
+            opacity: 0;
+            overflow: hidden;
+            position: absolute;
+            margin-top: -4px;
+            margin-left: 0px;
+            width: 100%;
+            z-index: 50;
+
+            &:hover {
+                height: 112px;
+                opacity: 1.0;
+                z-index: 50;
+                .transitionInAllBrowsers(0s, all, ease-out);
+            }
+
+            &.isVisible {
+                height: 112px;
+                opacity: 1.0;
+                z-index: 50;
+                .transitionInAllBrowsers(0s, all, ease-out);
+            }
+
+            &.gallery {
+                &:hover {
+                    height: 185px;
+                }
+
+                &.isVisible {
+                    height: 185px;
+                }
+            }
+
+            .block {
+
+                & {
+                    display: inline-block;
+                }
+
+                p {
+                    color: @color-luciferBlue;
+                    font-family: @din-bold;
+                    font-size: 12px;
+                    margin-top: 20px;
+                    margin-left: 16px;
+                }
+
+                ul {
+                    display: inline-block;
+                    font-size: 0;
+                    list-style-type: none;
+                    margin-bottom: 15px;
+                    padding-left: 15px;
+                    padding-right: 14px;
+                    vertical-align: top;
+
+                    &:first-child {
+                        border-left: 1px solid #95a7b2;
+                    }
+
+                    &.narrow {
+                        padding-right: 0;
+                        padding-left: 0;
+                    }
+
+                    &.standalone {
+                        border-left: 0;
+                        margin-top: 27px;
+                        margin-bottom: 20px;
+                        padding-left: 16px;
+                    }
+
+                    li {
+
+                        a {
+                            color: #FFF;
+                            display: inline-block;
+                            font-size: 14px;
+                            line-height: 14px;
+                            padding-bottom: 10px;
+
+                            &:hover, &.current {
+                                color: @color-luciferBlue;
+                            }
+                        }
+                    }
+                }
+            }
+
+            &[data-section="Products"] {
+                .indicator {
+                    left: 215px;
+                }
+
+                .block:first-child {
+                    margin-left: 170px;
+                }
+            }
+
+            &[data-section="Gallery"] {
+                .indicator {
+                    left: 320px;
+                }
+
+                .block:first-child {
+                    margin-left: 280px;
+                }
+            }
+
+            &[data-section="Downloads"] {
+                .indicator {
+                    left: 346px;
+                }
+
+                .block:first-child {
+                    margin-left: 308px;
+                }
+            }
+
+            &[data-section="Resources"] {
+                .indicator {
+                    left: 561px;
+                }
+
+                .block:first-child {
+                    margin-left: 510px;
+                }
+            }
+
+            &[data-section="About-Us"] {
+                .indicator {
+                    left: 672px;
+                }
+
+                .block:first-child {
+                    margin-left: 635px;
+                }
+            }
+        }
+
+        .indicator {
+            border-top: 8px solid #bbbdbf;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            display: inline-block;
+            position: absolute;
+        }
+    }
+}
+
+// Add some extra styling for elements while in CMS Desk to improve Edit Design Mode usability
+body.DesignMode header {
+    margin-bottom: 140px;
+}
+
+body.EditMode, body.DesignMode {
+    .search-box {
+
+        & {
+            width: 126px !important;
+        }
+
+        input {
+            width: 109px !important;
+        }
+    }
+}

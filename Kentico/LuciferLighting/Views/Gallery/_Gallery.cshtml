@@ -1,0 +1,85 @@
+﻿@model LuciferLighting.Models.GalleryViewModel
+@using CMS.Helpers
+@using CMS.DataEngine;
+<div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+    <div class="row">
+        @{
+            var cultureCode = !string.IsNullOrEmpty(CultureHelper.GetOriginalPreferredCulture()) ? CultureHelper.GetOriginalPreferredCulture() : CultureHelper.PreferredUICultureInfo.Name;
+            var galleryItems = Model.listGalleryImageViewModel;
+            var projectTypeToVisible = string.Empty;
+            var lightingApplicationsToVisible = string.Empty;
+            if (galleryItems != null && galleryItems.Count > 0)
+            {
+                foreach (var item in galleryItems)
+                {
+                    if(!string.IsNullOrEmpty(item.ProjectType) && !projectTypeToVisible.Contains(item.ProjectType))
+                    {
+                        projectTypeToVisible += item.ProjectType + ",";
+                    }
+                    if(!string.IsNullOrEmpty(item.LightingApplication) && !projectTypeToVisible.Contains(item.LightingApplication))
+                    {
+                        lightingApplicationsToVisible += item.LightingApplication + ",";
+                    }
+
+                    var treeNode = new CMS.DocumentEngine.TreeProvider().SelectSingleNode(item.NodeGuid, cultureCode, CMS.SiteProvider.SiteContext.CurrentSiteName, false);
+                    <div class="col-xl-4 col-lg-4 col-md-4 col-6">
+                        <a href="@treeNode.NodeAliasPath" class="single-gallery">
+                            @{
+
+                                var ImageUrl = string.Empty;
+                                if (treeNode != null)
+                                {
+                                    var nodeChildFirstItem = treeNode.AllChildren;
+                                    foreach (var image in nodeChildFirstItem)
+                                    {
+                                        CMS.DocumentEngine.Types.Lucifer.ImageGalleryImage imageNode = CMS.DocumentEngine.Types.Lucifer.ImageGalleryImageProvider.GetImageGalleryImage(image.NodeGUID, cultureCode, CMS.SiteProvider.SiteContext.CurrentSiteName);
+                                        if (imageNode != null)
+                                        {
+                                            ImageUrl = imageNode.FullSize;
+                                            break;
+                                        }
+                                    }
+                                    if (!string.IsNullOrEmpty(ImageUrl))
+                                    {
+                                        <img src="@ImageUrl" alt="@treeNode.NodeName">
+                                    }
+                                    else
+                                    {
+                                        //Add default image if there is  no image found
+                                        <img src="@Url.Content("/assets/img/gallery-img2.png")" alt="@treeNode.NodeName">
+                                    }
+                                }
+                            }
+                            <div class="GalleryTitleText">
+                                <h5>
+                                    @if (!string.IsNullOrEmpty(item.Location))
+                                    {
+                                        <b>@treeNode.NodeName,</b> @item.Location
+                                    }
+                                    else
+                                    {
+                                        <b>@treeNode.NodeName</b>
+                                    }
+                                </h5>
+                            </div>
+                        </a>
+                    </div>                    
+                }
+            }
+            else
+            {
+                <div id="NoResultFound">
+                    @ResHelper.GetString("common.noresultfound")
+                </div>
+            }
+        }
+    </div>
+</div>
+<div style="display:none;" id="hdnPagingHtml">
+    @Html.Action("Paging", "Paging", new { totalRecords = Model.TotalRecords })
+</div>
+<input type="hidden" id="hdnTotalRecords" value="@Model.TotalRecords" />
+<input type="hidden" id="hdnPageSize" value="@SettingsKeyInfoProvider.GetIntValue("gallery_pagesize")" />
+<input type="hidden" id="totalProjectCountText" value="@ResHelper.GetString("common.projectsfound")" />
+<input type="hidden" id="hdnProjectTypeToVisible" value="@projectTypeToVisible.TrimEnd(',')"/>
+<input type="hidden" id="hdnLightingApplicationsToVisible" value="@lightingApplicationsToVisible.TrimEnd(',')" />

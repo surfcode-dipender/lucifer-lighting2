@@ -1,0 +1,155 @@
+﻿@model LuciferLighting.Models.GalleryViewModel
+@using Kentico.Web.Mvc
+@using Kentico.PageBuilder.Web.Mvc
+@using CMS.Helpers
+@using CMS.DataEngine
+@using CMS.CustomTables
+@section styles
+{
+    @* Includes stylesheets necessary for page builder functionality *@
+    @Html.Kentico().PageBuilderStyles()
+}
+
+@section scripts
+{
+    @* Includes scripts necessary for page builder functionality *@
+    @Html.Kentico().PageBuilderScripts()
+}
+@{
+    ViewBag.Title = ResHelper.GetString("gallery.title");
+    var pageSize = SettingsKeyInfoProvider.GetIntValue("gallery_pagesize");
+}
+@*@Html.Kentico().EditableArea("editableArea")*@
+
+<div class="page-title mt">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                @*<div class="section-title">
+                    <h6>@ResHelper.GetString("gallery.title")</h6>
+                </div>*@
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                @*<div class="title-bdr">
+                </div>*@
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--  section title end -->
+<!--  gallery area start -->
+<div class="gallery-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="gallery-menu">
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item">
+                            <a class="active custom_1" id="home-tab" data-toggle="tab" href="javascript:void(0);" role="tab" aria-selected="true">@ResHelper.GetString("common.featured")</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="custom_1" id="profile-tab" data-toggle="tab" href="javascript:void(0);" role="tab" aria-selected="false">@ResHelper.GetString("common.all")</a>
+                        </li>
+                        <span class="navbar-right">
+                            <form class="search-form" role="search">
+                                <span class="form-group custom_form" id="search">
+                                    <span class="g_search custom_1">@ResHelper.GetString("common.keyword")</span>
+                                    <input type="text" class="form-control" placeholder="Enter word here">
+                                    <button type="button" id="btnSearchKeyword" class="form-control form-control-submit"><i class="zmdi zmdi-search"></i></button>
+                                </span>
+                            </form>
+                        </span>
+                        <li class="nav-item megamenu-li custom_mega">
+                            <a class="nav-link dropdown-toggle custom_1" href="" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">@ResHelper.GetString("common.filters")</a>
+                            <div class="dropdown-menu megamenu menu_fileter" aria-labelledby="dropdown01">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="close_icon">
+                                            <i class="zmdi zmdi-close"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <form action="javascript:void(0);">
+                                    <div class="row filter-margin">
+                                        <div class="col-xl-6 col-lg-6 col-md-6 col-12">
+                                            <div class="row">
+                                                <div class="col-12" id="lightingApplication">
+                                                    <h5>@ResHelper.GetString("gallery.lightining.application")</h5>
+                                                    @{
+                                                        string customTableClassName = "customtable_lucifer.GalleryLightingApplication";
+                                                        DataClassInfo customTable = DataClassInfoProvider.GetDataClassInfo(customTableClassName);
+                                                        if (customTable != null)
+                                                        {
+                                                            var lightingApplication = CustomTableItemProvider.GetItems(customTableClassName).ToList();
+                                                            foreach (var item in lightingApplication)
+                                                            {
+                                                                <button class="btn_acc" type="button" aria-labelledby="@item.GetIntegerValue("ItemId", 0)">@item.GetStringValue("DisplayName", "")</button>
+                                                            }
+                                                        }
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-6 col-lg-6 col-md-6 col-12">
+                                            <div class="row">
+                                                <div class="col-12" id="projectType">
+                                                    <h5>@ResHelper.GetString("gallery.projecttype") </h5>
+                                                    @{
+                                                        string customTableProjectTypeClassName = "customtable_lucifer.GalleryProjectType";
+                                                        DataClassInfo customTableProjectType = DataClassInfoProvider.GetDataClassInfo(customTableProjectTypeClassName);
+
+                                                        var projectType = CustomTableItemProvider.GetItems(customTableProjectTypeClassName).ToList();
+                                                        foreach (var item in projectType)
+                                                        {
+                                                            <button class="btn_acc" type="button" aria-labelledby="@item.GetIntegerValue("ItemId", 0)">@item.GetStringValue("DisplayName", "")</button>
+                                                        }
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="submit_form">
+                                                <input type="button" value="submit" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div class="gallery-pagination text-right">
+                    @{ if (Model.TotalRecords > 0)
+                        {
+                            <div class="pagination-inner">
+                                @Html.Action("Paging", "Paging", new { totalRecords = Model.TotalRecords })
+                            </div>
+
+                            <span class="mleft20"><b>@Model.TotalRecords</b> @ResHelper.GetString("common.projectsfound") </span>
+                            if (Model.TotalRecords > pageSize)
+                            {
+                                <span href="javascript:void(0)" class="view-all">@ResHelper.GetString("common.viewall")</span>
+                            }
+                        }
+                    }
+
+
+                </div>
+            </div>
+
+        </div>
+        <div class="tab-maincontent">
+            <div class="tab-content" id="myTabContent">
+                @Html.Partial("_Gallery", Model)
+            </div>
+        </div>
+    </div>
+</div>
+
+

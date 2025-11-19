@@ -1,0 +1,10 @@
+﻿@using Kentico.PageBuilder.Web.Mvc
+@using Kentico.Activities.Web.Mvc
+@using Kentico.OnlineMarketing.Web.Mvc
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@Html.Kentico().PageBuilderStyles()
+@Html.Kentico().ABTestLoggerScript()
+@RenderBody()
+@Html.Kentico().PageBuilderScripts()

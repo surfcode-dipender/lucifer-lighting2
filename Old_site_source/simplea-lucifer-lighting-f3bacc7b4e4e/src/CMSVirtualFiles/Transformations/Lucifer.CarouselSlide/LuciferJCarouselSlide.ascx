@@ -1,0 +1,4 @@
+﻿<%@ Control Language="C#" AutoEventWireup="true" Inherits="CMS.Controls.CMSTransformation" %><%@ Register TagPrefix="cms" Namespace="CMS.Controls" Assembly="CMS.Controls" %>
+<%@ Register TagPrefix="cc1" Namespace="CMS.Controls" Assembly="CMS.Controls" %><%# Eval<string>("LinkUrl") != "" ? "<a href='" + Eval<string>("LinkUrl") + "'>" : "" %>
+  <img src="<%# Eval<string>("ForegroundImage") %>" <%# DataItemIndex == 0 ? "class='ready' " : "" %>/>
+<%# Eval<string>("LinkUrl") != "" ? "</a>" : "" %><cc1:CMSEditModeButtonEditDelete runat="server" id="btnEditDeleteAutoInsert" Path='<%# Eval("NodeAliasPath") %>' AddedAutomatically="True" EnableByParent="True"   />

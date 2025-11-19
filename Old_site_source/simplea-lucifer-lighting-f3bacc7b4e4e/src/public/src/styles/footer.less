@@ -1,0 +1,131 @@
+﻿//
+// footer.less
+// ---------------------------------------------------------------------
+
+
+footer {
+
+    & {
+        background-color: transparent;
+        margin-bottom: 75px;
+    }
+
+    .col-xs-12 .border-solid--grey {
+        margin-bottom: 28px;
+    }
+
+    .footerContents {
+
+        & {
+            display: inline;
+        }
+
+        .footerNavBar {
+
+            ul {
+
+                & {
+                    display: table;
+                    width: 100%;
+                    font-size: 0;
+                    line-height: 14px;
+                    padding-left: 0;
+                    margin-top: 20px;
+                }
+
+                li {
+
+                    & {
+                        border-left: 1px solid @color-luciferBlue;
+                        display: table-cell;
+                        font-size: 10px;
+                        list-style: none;
+                        text-align: center;
+                    }
+
+                    a {
+                        color: @color-luciferLight;
+                        display: block;
+                        font-size: 10px;
+
+                        &:hover {
+                            color: @color-luciferBlue;
+                        }
+                    }
+
+                    &:first-child {
+                        border-left-width: 0;
+                    }
+                }
+            }
+        }
+    }
+
+    .calloutWrapper {
+
+        & {
+            display: inline-block;
+            float: right;
+            vertical-align: top;
+        }
+
+        .ErrorLabel {
+            display: none;
+        }
+
+        .EditingFormErrorLabel {
+            color: #e20008;
+            margin-bottom: 10px;
+            margin-top: -40px;
+        }
+
+        .EditingFormControlNestedControl {
+            display: inline-block;
+            margin-right: 3px;
+        }
+
+        input[type='text'] {
+            border: 1px solid grey;
+            font-size: 11px;
+            margin-right: 5px;
+            padding: 4px 6px;
+            width: 150px;
+        }
+
+        input[type='submit'] {
+            color: #fff;
+            float: right;
+            .btn;
+            .btn-primary;
+            .btn-xs;
+
+            &:hover {
+                color: #fff;
+            }
+        }
+    }
+}
+
+footer {
+    box-shadow: 0 -5px 6px -4px #19191A;
+    /*margin-left: -6px;
+    margin-right: -6px;
+    padding-left: 6px; 
+    padding-right: 6px;*/
+}
+
+.copyright{
+    & {
+        display: inline !important;
+    }
+    li {
+        & {
+            border-left: 0px !important;
+            padding-left: 10px;
+        }
+          
+        &:first-child {
+            padding-left: 20px;
+        }
+    }
+}

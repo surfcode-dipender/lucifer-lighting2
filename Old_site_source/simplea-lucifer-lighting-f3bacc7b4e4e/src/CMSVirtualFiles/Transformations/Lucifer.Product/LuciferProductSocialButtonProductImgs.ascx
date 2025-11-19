@@ -1,0 +1,11 @@
+﻿<%@ Control Language="C#" AutoEventWireup="true" Inherits="CMS.Controls.CMSTransformation" %><%@ Register TagPrefix="cms" Namespace="CMS.Controls" Assembly="CMS.Controls" %>
+<%@ Register TagPrefix="cc1" Namespace="CMS.Controls" Assembly="CMS.Controls" %><a class="social-btn download carousel-slide-tagalong current" data-tagalong-index="0" download href="<%# GetAbsoluteUrl(Eval<string>("FullSize"), Eval("SiteName")) %>"></a>
+
+<a class="social-btn download carousel-slide-tagalong" data-tagalong-index="1" download href="<%# CMSContext.CurrentUser.PreferredCultureCode == "en-GB" ? GetAbsoluteUrl(Eval<string>("SchematicInt"), Eval("SiteName")) : GetAbsoluteUrl(Eval<string>("SchematicDom"), Eval("SiteName")) %>"></a>
+
+<%# Eval<string>("AdditionalPhoto1") != "" ? "<a class='social-btn download carousel-slide-tagalong' data-tagalong-index='2' download href='" + GetAbsoluteUrl(Eval<string>("AdditionalPhoto1"), Eval("SiteName")) + "'></a>" : "" %>
+<%# Eval<string>("AdditionalPhoto2") != "" ? "<a class='social-btn download carousel-slide-tagalong' data-tagalong-index='3' download href='" + GetAbsoluteUrl(Eval<string>("AdditionalPhoto2"), Eval("SiteName")) + "'></a>" : "" %>
+<%# Eval<string>("AdditionalPhoto3") != "" ? "<a class='social-btn download carousel-slide-tagalong' data-tagalong-index='4' download href='" + GetAbsoluteUrl(Eval<string>("AdditionalPhoto3"), Eval("SiteName")) + "'></a>" : "" %>
+<%# Eval<string>("AdditionalPhoto4") != "" ? "<a class='social-btn download carousel-slide-tagalong' data-tagalong-index='5' download href='" + GetAbsoluteUrl(Eval<string>("AdditionalPhoto4"), Eval("SiteName")) + "'></a>" : "" %>
+<%# Eval<string>("AdditionalPhoto5") != "" ? "<a class='social-btn download carousel-slide-tagalong' data-tagalong-index='6' download href='" + GetAbsoluteUrl(Eval<string>("AdditionalPhoto5"), Eval("SiteName")) + "'></a>" : "" %>
+<%# Eval<string>("AdditionalPhoto6") != "" ? "<a class='social-btn download carousel-slide-tagalong' data-tagalong-index='7' download href='" + GetAbsoluteUrl(Eval<string>("AdditionalPhoto6"), Eval("SiteName")) + "'></a>" : "" %><cc1:CMSEditModeButtonEditDelete runat="server" id="btnEditDeleteAutoInsert" Path='<%# Eval("NodeAliasPath") %>' AddedAutomatically="True" EnableByParent="True"   />

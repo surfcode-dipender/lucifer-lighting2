@@ -1,0 +1,4 @@
+﻿<%@ Control Language="C#" AutoEventWireup="true" Inherits="CMS.Controls.CMSTransformation" %><%@ Register TagPrefix="cms" Namespace="CMS.Controls" Assembly="CMS.Controls" %>
+<%@ Register TagPrefix="cc1" Namespace="CMS.Controls" Assembly="CMS.Controls" %><div class="background-slide carousel-slide-tagalong<%# DataItemIndex == 0 ? " current" : "" %>" data-tagalong-index="<%# DataItemIndex %>" style="background-image: url('<%# Eval<string>("BackgroundImage") %>')">
+  
+</div><cc1:CMSEditModeButtonEditDelete runat="server" id="btnEditDeleteAutoInsert" Path='<%# Eval("NodeAliasPath") %>' AddedAutomatically="True" EnableByParent="True"   />

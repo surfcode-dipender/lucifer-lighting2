@@ -1,0 +1,84 @@
+﻿//
+// altTheme--dark.less
+// ---------------------------------------------------------------------
+
+
+div.alt-theme--dark {
+
+    & {
+        color: #fff;
+    }
+
+    header {
+
+        & {
+            box-shadow: none;
+            margin-bottom: 1px;
+
+            .col-xs-12 .border-dotted--blue {
+                display: block;
+                margin: 0;
+            }
+
+            .headerContents .navBar .localize-box ul.culture-options {
+                border-bottom: 1px solid #4E4D51;
+            }
+        }
+
+        .megaMenuWrapper .mega-menu {
+            margin-top: 2px;
+        }
+    }
+
+    footer {
+
+        .border-solid--grey {
+            background: #484748;
+        }
+
+        & {
+            background-color: @color-luciferBlack;
+        }
+
+        .footerContents .footerNavBar ul li {
+
+            & {
+                color: #fff;
+            }
+
+            a {
+                color: #fff;
+
+                &:hover {
+                    color: @color-luciferBlue;
+                }
+            }
+        }
+    }
+}
+
+
+
+/**
+ * Drake Hampton - 9/2/2015
+ *
+ * Updated alt theme specifically for the home page. Lucifer is migrating from 
+ * the old dark-themed homepage to a light version. Leaving the old
+ * .alt-theme--dark entact in case it is used elsewhere or needs to be used
+ * again in the future.
+ */
+
+.alt-theme--home {
+    header {
+        margin-bottom: 0;
+
+        .col-xs-12 .border-dotted--blue {
+            display: block;
+            margin: 0;
+        }
+
+        .megaMenuWrapper .mega-menu {
+            margin-top: 1px;
+        }
+    }
+}

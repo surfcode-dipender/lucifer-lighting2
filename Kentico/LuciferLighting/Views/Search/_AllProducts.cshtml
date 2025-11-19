@@ -1,0 +1,126 @@
+﻿@model LuciferLighting.Models.SearchViewModel
+@using CMS.Helpers
+@using CMS.DataEngine
+@using CMS.DataEngine;
+
+@{
+    var defaultProductImage = "/assets/img/search-result-bottom.jpg";
+    var defaultProductFamilyImage = "/assets/img/search-result-bottom.jpg";
+    var imgsrc = string.Empty;
+    var pageSize = SettingsKeyInfoProvider.GetIntValue("search_pagesize");
+    var queryString = !string.IsNullOrEmpty(Model.SearchText)?(Model.SearchText.Contains("?") ? Model.SearchText + "&viewall=all" : Model.SearchText + "?viewall=all"):"#";
+}
+@{
+    if (Model.ProductCount > 0 && TempData["ViewAll"] == null)
+    {
+        <div class="col-md-12">
+            <div class="search-pagination text-right">
+
+                <div class="pagination-inner">
+                    @Html.Action("Paging", "Paging", new { totalRecords = Model.ProductCount, pageSize = pageSize })
+                </div>
+
+                <span class="mleft20">@Model.ProductCount @ResHelper.GetString("common.productsfound") </span>
+                @if (Model.ProductCount > pageSize)
+                {
+                    <a href="@queryString" class="view-alll">@ResHelper.GetString("common.viewall")</a>
+                }
+            </div>
+        </div>
+    }
+}
+@if (Model.ProductFamilyList != null && Model.ProductFamilyList.Count > 0)
+{
+    <div class="row family">
+        @foreach (var pf in Model.ProductFamilyList)
+        {
+
+            <div class="col-md-4 col-6">
+                <div class="single-search-result">
+                    <a href="@pf.NodeAliasPath">
+                        @if (!string.IsNullOrEmpty(pf.ListingImage))
+                        {
+                            <img src="@pf.ListingImage" alt="Product Family image">
+                        }
+                        else
+                        {
+                            <img src="@defaultProductFamilyImage" alt="Search image">
+                        }
+                    </a>
+                    <br />
+                    <a href="@pf.NodeAliasPath"><b>@pf.Category</b></a>
+                    <span>@pf.ProductFamilyParent</span>
+                </div>
+            </div>
+
+        }
+    </div>
+}
+@if (
+            (Model.CommonProductList != null && Model.CommonProductList.Count > 0)
+    )
+{
+    <div class="row">
+        @foreach (var rec in Model.CommonProductList)
+        {
+            imgsrc = string.IsNullOrEmpty(rec.MainImage) ? defaultProductImage : rec.MainImage;
+            <div class="col-4 col-md-2">
+                <div class="single-search-result">
+                    <a href="@rec.ProductFilterQueryString">
+                        <img src="@imgsrc" alt="Search image">
+                    </a>
+                    <a href="@rec.ProductFilterQueryString"><b>@rec.Name</b></a>
+                    <span>@rec.SearchResultsDescription</span>
+                </div>
+            </div>
+        }
+        @*@if ((Model.PUKProductList != null && Model.PUKProductList.Count > 0))
+            {
+                foreach (var rec in Model.PUKProductList)
+                {
+                    imgsrc = string.IsNullOrEmpty(rec.MainImage) ? defaultProductImage : rec.MainImage;
+                    <div class="col-4 col-md-2">
+                        <div class="single-search-result">
+                            <a href="@rec.ProductFilterQueryString">
+                                <img src="@imgsrc" alt="Search image">
+                            </a>
+                            <a href="@rec.ProductFilterQueryString"><b>@rec.Name</b></a>
+                            <span>@rec.Application.Replace("|", ",")</span>
+                        </div>
+                    </div>
+                }
+            }
+            @if ((Model.SMProductList != null && Model.SMProductList.Count > 0))
+            {
+                foreach (var rec in Model.SMProductList)
+                {
+                    imgsrc = string.IsNullOrEmpty(rec.MainImage) ? defaultProductImage : rec.MainImage;
+                    <div class="col-4 col-md-2">
+                        <div class="single-search-result">
+                            <a href="@rec.ProductFilterQueryString">
+                                <img src="@imgsrc" alt="Search image">
+                            </a>
+                            <a href="@rec.ProductFilterQueryString"><b>@rec.Name</b></a>
+                            <span>@rec.Application.Replace("|", ",")</span>
+                        </div>
+                    </div>
+                }
+            }
+            @if ((Model.PathwayProductList != null && Model.PathwayProductList.Count > 0))
+            {
+                foreach (var rec in Model.PathwayProductList)
+                {
+                    imgsrc = string.IsNullOrEmpty(rec.MainImage) ? defaultProductImage : rec.MainImage;
+                    <div class="col-4 col-md-2">
+                        <div class="single-search-result">
+                            <a href="@rec.ProductFilterQueryString">
+                                <img src="@imgsrc" alt="Search image">
+                            </a>
+                            <a href="@rec.ProductFilterQueryString"><b>@rec.Name</b></a>
+                            <span>@rec.Application.Replace("|", ",")</span>
+                        </div>
+                    </div>
+                }
+            }*@
+    </div>
+}

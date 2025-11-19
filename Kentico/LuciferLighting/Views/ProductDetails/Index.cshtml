@@ -1,0 +1,380 @@
+﻿@model LuciferLighting.Models.ProductFamilyViewModel
+@using CMS.Helpers;
+@{
+    ViewBag.Title = Model.Name;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!--  section title start -->
+<div class="page-title mt">
+    @*<div class="container">
+            <div class="row">
+                <div class="col-6">
+                    <div class="section-title">
+                        <h6>@ResHelper.GetString("PRODUCTS")/</h6>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="pro-social">
+                        <a href="@ViewBag.MailToLink"><i class="zmdi zmdi-email"></i></a>
+                        <a href="#"><i class="zmdi zmdi-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="title-bdr">
+                    </div>
+                </div>
+            </div>
+        </div>*@
+</div>
+<!--  section title end -->
+<!--  product details area start -->
+<div class="product-details-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="product-details-left">
+                    @if (!String.IsNullOrEmpty(Model.NameWithSymbols))
+                    {
+                        <h1>@Html.Raw(@Model.NameWithSymbols)</h1>
+                    }
+                    else
+                    {
+                        <h1>@Html.Raw(@Model.Name)</h1>
+                    }
+
+                    <div id="divProductDescription" class="divProductDescription">@Html.Raw(Model.Description)</div>
+                    <h6 style="color: #3fbde3;">
+                        @ResHelper.GetString("common.DOWNLOADS")
+                    </h6>
+
+                    <div class="product-check">
+                        <form action="">
+                            @if (Model.productFilterOptions.Count > 0)
+                            {
+                                int c = 0;
+                                foreach (var options in Model.productFilterOptions)
+                                {
+                                    <div class="row mr3">
+                                        <div class="col-md-12">
+                                            <div class="chaek-title filterCategory">
+                                                <h5>@options.FilterLabel</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row filterOptions" data-category="@options.FilterType">
+                                        @{
+                                            int i = 1;
+                                        }
+                                        @foreach (var filter in options.TypeFilterOptions)
+                                        {
+                                            c++;
+                                            var column = options.TypeFilterOptions.Count == 4 ? "col-lg-6" : "col-lg-4";
+                                            column = (i % 2 == 0 && options.TypeFilterOptions.Count == 4) ? column : "col-lg-4";
+                                            <div class="@column col-6">
+                                                <div class="single-checkbox">
+                                                    @if (@filter.IsPreSelected)
+                                                    {
+                                                        <input id="chk_@options.FilterType.ToLower()@filter.FilterOptionValue@c" value="@filter.FilterOptionValue" title="@filter.FilterDescription" type="checkbox" checked="checked">
+                                                    }
+                                                    else
+                                                    {
+                                                        <input id="chk_@options.FilterType.ToLower()@filter.FilterOptionValue@c" value="@filter.FilterOptionValue" title="@filter.FilterDescription" type="checkbox">
+                                                    }
+                                                    <label title="@filter.FilterDescription" for="chk_@options.FilterType.ToLower()@filter.FilterOptionValue@c">@Html.Raw(filter.FilterOption)</label>
+                                                </div>
+                                            </div>
+                                            i++;
+                                        }
+                                        <div class="col-md-12">
+                                            <div class="pro-bdr"></div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </form>
+                    </div>
+                    <div class="product-details-accordion-top">
+                        <div class="accordion" id="accordionExample">
+                            <div class="card">
+                                <div class="card-header" id="headingOne">
+                                    <h2 class="mb-0">
+                                        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                            <i class="zmdi zmdi-download"></i>
+                                            @ResHelper.GetString("common.PHOTOMETRY")
+                                        </button>
+                                    </h2>
+                                </div>
+                                <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordionExample">
+                                    <div class="card-body" id="photometry-links">
+                                        @if (Model.productPhotometryLinks.Count > 0)
+                                        {
+                                            foreach (var item in Model.productPhotometryLinks)
+                                            {
+                                                @Html.Raw(item.ToString())
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-header" id="headingTwo">
+                                    <h2 class="mb-0">
+                                        <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                            <i class="zmdi zmdi-download"></i>
+                                            @ResHelper.GetString("common.SPECSHEETS")
+                                        </button>
+                                    </h2>
+                                </div>
+                                <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionExample">
+                                    <div class="card-body" id="spec-sheets-links">
+                                        @if (Model.productSpecSheetLinks.Count > 0)
+                                        {
+                                            foreach (var item in Model.productSpecSheetLinks)
+                                            {
+                                                @Html.Raw(item.ToString())
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-header" id="headingThree">
+                                    <h2 class="mb-0">
+                                        <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                            <i class="zmdi zmdi-download"></i>
+                                            @ResHelper.GetString("common.INSTALLATIONGUIDES")
+                                        </button>
+                                    </h2>
+                                </div>
+                                <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordionExample">
+                                    <div class="card-body" id="tech-guide-links">
+                                        @if (Model.productTechguideLinks.Count > 0)
+                                        {
+                                            foreach (var item in Model.productTechguideLinks)
+                                            {
+                                                @Html.Raw(item.ToString())
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            @{ var index = 3;}
+                            @foreach (var downloadLink in Model.extraDownloadFileVMs)
+                            {
+                                index++;
+                                <div class="card">
+                                    <div class="card-header" id="@String.Format("heading{0}", index)">
+                                        <h2 class="mb-0">
+                                            <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#@String.Format("collapse{0}", index)" aria-expanded="false" aria-controls="@String.Format("collapse{0}", index)">
+                                                <i class="zmdi zmdi-download"></i>
+                                                @downloadLink.CategoryName
+                                            </button>
+                                        </h2>
+                                    </div>
+                                    <div id="@String.Format("collapse{0}", index)" class="collapse" aria-labelledby="@String.Format("heading{0}", index)" data-parent="#accordionExample">
+                                        <div class="card-body" id="extra-download-links">
+                                            @if (downloadLink.listDownloadLink.Count > 0)
+                                            {
+                                                foreach (var item in downloadLink.listDownloadLink)
+                                                {
+                                                    <a target="_blank" href="@item.KeyFilePath">@item.KeyFileName</a>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+                    <div class="product-details-accordion-top acc-bottom">
+                        <div class="accordion" id="accordionExample">
+                            <div class="card">
+                                <div class="card-header" id="headingfour">
+                                    <h2 class="mb-0">
+                                        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapsefour" aria-expanded="false" aria-controls="collapsefour">
+                                            @ResHelper.GetString("common.finishes")
+                                        </button>
+                                    </h2>
+                                </div>
+                                <div id="collapsefour" class="collapse show" aria-labelledby="headingfour" data-parent="#accordionExample">
+                                    <div class="card-body">
+                                        @foreach (var item in Model.finishes)
+                                        {
+                                            <div class="single-color-img" data-largeimg="@item.LargeImagUrl">
+                                                <img src="@item.ImagUrl" alt="@item.CodeName">
+                                                <img class="hdnimg" src="@item.LargeImagUrl" style="display:none;">
+                                                <div title="Click to close view" class="click-large"></div>
+                                                <span>@item.CodeName</span>
+                                            </div>
+                                        }
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @if (Model.productFamilyAwardVMs.Count > 0)
+                    {
+                        <div class="award-logo">
+                            <h6>@ResHelper.GetString("common.awards")</h6>
+                            <div class="row">
+                                @foreach (var item in Model.productFamilyAwardVMs)
+                                {
+                                    <div class="col-12 col-md-4">
+                                        <img class="mx-auto d-block" src="@item.Image" alt="@item.ImageAltText">
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                    <div class="award-logo">
+                        @if (Model.productVideoVMs.Count > 0)
+                        {
+                            <h6> @ResHelper.GetString("common.PRODUCTVIDEOS")</h6>
+
+                            <section class="video-slider-section">
+                                <div class="all">
+
+                                    <!--video thumbnails-->
+                                    <div class="video-thumb slider-two">
+                                        <div class=" owl-carousel owl-theme video-two">
+                                            @{int t3 = 0;}
+                                            @foreach (var item in Model.productVideoVMs)
+                                            {
+                                                <div class="item">
+                                                    <img src="@item.VideoThumbnail" alt="@item.DisplayName">
+                                                </div>
+                                                t3++;
+                                            }
+                                        </div>
+                                        <!--Left right arrows-->
+                                        <i class="left-t nonl-t zmdi zmdi-chevron-left" aria-hidden="true"></i>
+                                        <i class="right-t nonr-t zmdi zmdi-chevron-right" aria-hidden="true"></i>
+
+                                    </div><!--End video thumbnails-->
+                                    <!--video section-->
+                                    <div class="slider video-slider">
+                                        <div class=" owl-carousel owl-theme video-one">
+                                            @{int t4 = 0;}
+                                            @foreach (var item in Model.productVideoVMs)
+                                            {
+                                                <div class="item-box">
+                                                    <div style="--aspect-ratio: 16/9;">
+                                                        <iframe width="1600"
+                                                                height="900"
+                                                                src="@item.VideoURL"
+                                                                poster="@item.VideoThumbnail"
+                                                                frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                                                    </div>
+                                                </div>
+                                                t4++;
+                                            }
+
+                                        </div>
+                                        <!--Left right arrows-->
+                                        <i class="left nonl zmdi zmdi-chevron-left" aria-hidden="true"></i>
+                                        <i class="right zmdi zmdi-chevron-right" aria-hidden="true"></i>
+                                    </div>
+                                    <!--End video section-->
+                                </div>
+                            </section>
+                            @*<div class="owl-video-thumbs owl-carousel owl-theme">
+                    @foreach (var item in Model.productVideoVMs)
+                    {
+                        <div class="item">
+                            <img src="@item.VideoThumbnail" alt="@item.DisplayName">
+                        </div>
+                    }
+                </div>*@
+
+                            @*<div class="owl-video-big owl-carousel owl-theme">
+                    @foreach (var item in Model.productVideoVMs)
+                    {
+                        <div class="item">
+                            <iframe width="538"
+                                    height="320"
+                                    src="@item.VideoURL"
+                                    poster="@item.VideoThumbnail"
+                                    frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                        </div>
+                    }
+                </div>*@
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+
+                @if (Model.productFamilyImageVMs.Count > 0)
+                {
+                    <section>
+                        <div class="all">
+                            <div class="slider img-slider">
+                                <div class=" owl-carousel owl-theme one">
+                                    @{int t1 = 0;}
+                                    @foreach (var item in Model.productFamilyImageVMs)
+                                    {
+                                        <div class="item-box">
+                                            @if (@item.ImageFullSize.ToString() != "")
+                                            {
+                                                <a href="@item.ImageFullSize" data-index="@t1" data-title="@item.Description" data-lightbox="@Model.Name" data-featured-category='@item.InteractiveGroup.ToLower()' data-featured-option='@item.InteractiveOption.ToLower()' class="single_popup">
+
+                                                    <img src="@item.Image" alt="@item.ImageAltText">
+                                                    <span>@item.Description</span>
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <a href="@item.Image" data-index="@t1" data-title="@item.Description" data-lightbox="@Model.Name" data-featured-category='@item.InteractiveGroup.ToLower()' data-featured-option='@item.InteractiveOption.ToLower()' class="single_popup">
+
+                                                    <img src="@item.Image" alt="@item.ImageAltText">
+                                                    <span>@item.Description</span>
+                                                </a>
+                                            }
+                                        </div>
+                                        t1++;
+                                    }
+
+                                </div><!--Left right arrows--><i class="left nonl zmdi zmdi-chevron-left" aria-hidden="true"></i><i class="right zmdi zmdi-chevron-right" aria-hidden="true"></i>
+                            </div><div class="slider-two img-thumb">
+                                <div class=" owl-carousel owl-theme two">
+                                    @{int t2 = 0;}
+                                    @foreach (var item in Model.productFamilyImageVMs)
+                                    {
+                                        <div class="item">
+                                            <img src="@item.Image" alt="@item.ImageAltText">
+                                        </div>
+                                        t2++;
+                                    }
+                                </div>
+                                <!--Left right arrows-->
+                                <i class="left-t nonl-t zmdi zmdi-chevron-left" aria-hidden="true"></i>
+                                <i class="right-t zmdi zmdi-chevron-right nonr-t" aria-hidden="true"></i>
+
+                            </div>
+                        </div>
+                    </section>
+                }
+                @if (!string.IsNullOrEmpty(Model.ImagesDownload))
+                {
+            <button class="btn btn-link hdimageDownloadlink" type="button" aria-expanded="true" aria-controls="collapseOne">
+                <i class="zmdi zmdi-download"></i>
+                <a href="@Model.ImagesDownload"> @ResHelper.GetString("common.ImagesDownload")</a>
+            </button>
+                    
+                }
+            </div>
+
+            <!-- end top slider-->
+        </div>
+    </div>
+</div>
+
+
+
+

@@ -1,0 +1,156 @@
+﻿@model LuciferLighting.Models.SearchViewModel
+@using CMS.Helpers
+@using CMS.DataEngine;
+
+@{
+    //Default image path
+    var imagePath = "/assets/img/search-results-img3.jpg";
+    var path = "#";
+    var pageSize = SettingsKeyInfoProvider.GetIntValue("search_pagesize");
+    var queryString = Request.Url.Query.Contains("currenttab") ? Request.Url.Query : Request.Url.Query + "&currenttab=resource";
+    queryString = queryString.Contains("viewall") ? queryString : queryString + "&viewall=all";
+
+}
+
+@{
+
+    if (Model.ResourceCount > 0 && TempData["ViewAll"] == null)
+    {
+        <div class="col-md-12">
+            <div class="search-pagination text-right">
+
+                <div class="pagination-inner">
+                    @Html.Action("Paging", "Paging", new { totalRecords = Model.ResourceCount, pageSize = pageSize })
+                </div>
+
+                <span class="mleft20">@Model.ResourceCount @ResHelper.GetString("common.resourcesfound") </span>
+                @if (Model.ResourceCount > pageSize)
+                {
+                    <a href="@queryString" class="view-alll">@ResHelper.GetString("common.viewall")</a>
+                }
+            </div>
+        </div>
+    }
+}
+<div class="row">
+    @*LiteratureResourcesList*@
+    @*@if (Model.LiteratureResourcesList != null && Model.LiteratureResourcesList.Count() > 0)
+        {
+            foreach (var lirResource in Model.LiteratureResourcesList)
+            {
+                path = !string.IsNullOrEmpty(lirResource.ResourceAsset) ? lirResource.ResourceAsset : "#";
+                <div class="col-4 col-md-2">
+                    <div class="single-search-result">
+                        @if (path != "#")
+                        {
+                            <a target="_blank" href="@path">
+                                @if (string.IsNullOrEmpty(lirResource.Thumbnail))
+                                {
+                                    <img src="@imagePath" alt="Search results image">
+                                }
+                                else
+                                {
+                                    <img src="@lirResource.Thumbnail" alt="Search results image">
+                                }
+                            </a>
+                        }
+                        else
+                        {
+                            if (string.IsNullOrEmpty(lirResource.Thumbnail))
+                            {
+                                <img src="@imagePath" alt="Search results image">
+                            }
+                            else
+                            {
+                                <img src="@lirResource.Thumbnail" alt="Search results image">
+                            }
+                        }
+                        <span>@lirResource.ResourceName</span>
+                        @if (path != "#")
+                        {
+                            <a target="_blank" href="@path"><b>@ResHelper.GetString("common.download")</b></a>
+                        }
+
+                    </div>
+                </div>
+            }
+        }*@
+    @*PressResourcesList*@
+    @if (Model.CommonResourceList != null && Model.CommonResourceList.Count() > 0)
+    {
+        foreach (var pa in Model.CommonResourceList)
+        {
+            path = !string.IsNullOrEmpty(pa.ResourceAsset) ? pa.ResourceAsset.Replace("~", "") : "";
+            <div class="col-4 col-md-2">
+                <div class="single-search-result">
+                    @if (path != "#")
+                    {
+                        <a target="_blank" href="@path">
+                            @if (string.IsNullOrEmpty(pa.Image))
+                            {
+                                <img src="@imagePath" alt="Search results image">
+                            }
+                            else
+                            {
+                                <img src="@pa.Image" alt="Search results image">
+                            }
+                        </a>
+                    }
+                    else
+                    {
+                        if (string.IsNullOrEmpty(pa.Image))
+                        {
+                            <img src="@imagePath" alt="Search results image">
+                        }
+                        else
+                        {
+                            <img src="@pa.Image" alt="Search results image">
+                        }
+                    }
+                    <span>
+                        @pa.Name
+                    </span>
+                    @if (path != "#")
+                    {
+                        <a target="_blank" href="@path"><b>@ResHelper.GetString("common.download")</b></a>
+                    }
+                </div>
+            </div>
+        }
+    }
+    @if (Model.ResourceCount <= 0)
+    {
+        <div id="NoResultFound" class="display-none">
+            @ResHelper.GetString("common.noresultfound")
+        </div>
+    }
+    <input type="hidden" id="resourceCount" value="@Model.ResourceCount" />
+    @*TechGuideResourcesList*@
+    @*@if (Model.TechGuideResourcesList != null && Model.TechGuideResourcesList.Count() > 0)
+        {
+            foreach (var tg in Model.TechGuideResourcesList)
+            {
+                <div class="col-4 col-md-2">
+                    <div class="single-search-result">
+                        <a href="#">
+                            <img src="/assets/img/search-results-img3.jpg" alt="Search results image">
+                        </a>
+                        <a href="#"><b>2PS LED REMODEL</b></a>
+                        <span>Fixed Pinhole Shallow Regress</span>
+                    </div>
+                </div>
+            }
+        }*@
+
+    @*<div class="col-4 col-md-2">
+            <div class="single-search-result">
+                <a href="#">
+                    <img src="/assets/img/search-results-img3.jpg" alt="Search results image">
+                </a>
+                <a href="#"><b>Resource Section</b></a>
+                <span>Fixed Pinhole Shallow Regress</span>
+            </div>
+        </div>*@
+
+</div>
+

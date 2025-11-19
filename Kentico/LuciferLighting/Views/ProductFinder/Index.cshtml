@@ -1,0 +1,47 @@
+﻿@model IEnumerable<LuciferLighting.Models.ProductCategoryFilterOptionViewModel>
+@using CMS.Helpers;
+@{
+    ViewBag.Title = @ResHelper.GetString("common.productFinder");
+}
+<div class="finder-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="finder-title">
+                    <h4>@Html.DisplayNameFor(model => model.FilterCategory):</h4>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-3 col-sm-6 col-12">
+                    <div class="finder-box" data-category="@item.FilterCategory.ToLower()">
+                        <h6>@Html.DisplayFor(modelItem => item.FilterCategoryDisplayName)</h6>
+                        @foreach (var fo in item.FilterOptions)
+                        {
+
+                            <div class="finder-single-image active-here check">
+                                <div class="close-icon">
+                                    @*<img value="@fo.FilterOptionValue" for="@item.FilterCategory" alt="@fo.FilterOption" src="@fo.FilterOptionImage">*@
+                                    <div class="filter-item">
+                                        <span data-val="@fo.FilterOptionValue" data-for="@item.FilterCategory"  title="@fo.FilterOption">@fo.FilterOption</span>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="finder-bottom">
+                    <a href="javascript:void(0)" class="finder-btn">@ResHelper.GetString("common.NarrowSearch")</a>
+                    <a href="javascript:void(0)" class="finder-btn2"><i class="zmdi zmdi-rotate-right"></i> @ResHelper.GetString("common.ClearAll")</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

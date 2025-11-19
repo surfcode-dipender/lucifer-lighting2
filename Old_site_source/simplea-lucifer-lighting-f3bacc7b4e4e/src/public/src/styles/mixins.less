@@ -1,0 +1,537 @@
+﻿//
+// mixins.less
+// ---------------------------------------------------------------------
+
+
+// Colors
+
+.color--medium {
+    color: @color-luciferMedium;
+}
+
+.color--light {
+    color: @color-luciferLight;
+}
+
+.color--blue {
+    color: @color-luciferBlue;
+}
+
+
+// Typography
+
+.dinreg {
+    font-family: @din-reg;
+}
+
+.dinbold {
+    font-family: @din-bold;
+}
+
+.letterspace--wider {
+    letter-spacing: @letterspace-Wider;
+}
+
+.letterspace--widest {
+    letter-spacing: @letterspace-Widest;
+}
+
+.lte-sign-appended {
+
+    &:before {
+        content: "";
+        background: url('@{img-path}sprites/arrows_and_buttons.png');
+        background-position: -27px -523px;
+        display: inline-block;
+        margin-right: 3px;
+        height: 7px;
+        width: 7px;
+    }
+
+    &:hover:before, &.current:before {
+        background-position: -27px -550px;
+    }
+}
+
+
+// Links
+
+.link--regular {
+    color: @link-color;
+
+    &:hover {
+        color: @color-luciferBlue;
+    }
+}
+
+.link--grey {
+    color: @color-luciferLight;
+
+    &:hover {
+        color: @color-luciferBlue;
+    }
+}
+
+.link--disabled {
+    color: @color-luciferLight;
+
+    &:hover {
+        color: @color-luciferLight;
+    }
+}
+
+.link--blue {
+    color: @color-luciferBlue;
+
+    &:hover {
+        color: @color-luciferLight;
+    }
+}
+
+.link--alt {
+    color: @color-luciferBlack;
+
+    &:hover {
+        color: @color-luciferBlue;
+    }
+}
+
+.link--covert {
+    color: @color-luciferBlack;
+
+    &:hover {
+        color: @color-luciferBlack;
+    }
+}
+
+.expandee {
+    .transitionInAllBrowsers(.4s, all, ease-in-out);
+    max-height: 0;
+    overflow: hidden;
+
+    a {
+        .transitionInAllBrowsers(.2s, opacity, ease-in-out);
+        opacity: 0;
+    }
+
+    &.open {
+        height: auto;
+        max-height: 1000px;
+
+        a {
+            .transitionInAllBrowsers(.2s, opacity, ease-in-out);
+            opacity: 1.0;
+        }
+    }
+}
+
+small a.link--breadcrumb {
+    display: inline-block;
+    font-family: @din-bold;
+    font-size: 11px;
+    margin-top: 50px;
+    -webkit-text-stroke: 0;
+    .link--grey;
+
+    &:before {
+        content: "";
+        background: url('@{img-path}sprites/arrows_and_buttons.png');
+        background-position: -27px -430px;
+        display: inline-block;
+        height: 13px;
+        margin-top: -3px;
+        margin-right: 8px;
+        vertical-align: middle;
+        width: 7px;
+    }
+
+    &:hover:before {
+        background-position: -27px -463px;
+    }
+}
+
+.filterOptions .link--download {
+	text-transform: uppercase;
+}
+
+.link--download {
+    margin-right:25px;
+    .link--grey;    
+    &:before {
+        content: "";
+        background: url('@{img-path}sprites/arrows_and_buttons.png');
+        background-position: -10px -54px;
+        display: inline-block;
+        height: 23px;
+        margin-top: -5px;
+        margin-right: 8px;
+        vertical-align: middle;
+        width: 23px;
+    }
+    
+}
+.link--download-disabled {
+    margin-right:25px;
+    .link--disabled;    
+    &:before {
+        content: "";
+        background: url('@{img-path}sprites/arrows_and_buttons.png');
+        background-position: -10px -655px;
+        display: inline-block;
+        height: 23px;
+        margin-top: -5px;
+        margin-right: 8px;
+        vertical-align: middle;
+        width: 23px;
+    }
+    
+}
+.link--clear {
+    margin-right:25px;
+    .link--grey;    
+    &:before {
+        content: "";
+        background: url('@{img-path}sprites/arrows_and_buttons.png');
+        background-position: -10px -685px;
+        display: inline-block;
+        height: 23px;
+        margin-top: -5px;
+        margin-right: 8px;
+        vertical-align: middle;
+        width: 23px;
+    }
+    
+}
+.download-cb{
+    label{
+        margin-top:25px;
+    }
+}
+
+.link--download--blue {
+    
+    .link--download;
+    .link--blue;
+}
+
+
+// Randomized Content (Except in CMS Desk)
+.randomize--one > div {
+        display: none;
+    &.active {
+        display: block;
+    }
+}
+
+body.EditMode, body.DesignMode {
+    .randomize--one > div {
+        display: block;
+    }
+}
+
+
+// CSS Gradients
+
+.cross-browser-gradient (@darkColor: @color-luciferBlack, @lightColor: #fff) {
+    background: @lightColor;
+    background: -moz-linear-gradient(top, @lightColor 0%, @darkColor 100%);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, @lightColor), color-stop(100%, @darkColor));
+    background: -webkit-linear-gradient(top, @lightColor 0%, @darkColor 100%);
+    background: -o-linear-gradient(top, @lightColor 0%, @darkColor 100%);
+    background: -ms-linear-gradient(top, @lightColor 0%, @darkColor 100%);
+    background: linear-gradient(to bottom, @lightColor 0%, @darkColor 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr=@lightColor, endColorstr=@darkColor, GradientType=0 );
+}
+
+.shiny-btn (@darkColor: @color-luciferBlack, @lightColor: @color-luciferMedium) {
+    
+    .cross-browser-gradient(@darkColor, @lightColor);
+    
+    &:hover, &:active {
+        .cross-browser-gradient(lighten(@darkColor, 5%), lighten(@lightColor, 5%));
+    }
+}
+
+
+// CSS Transitions
+
+.transitionInAllBrowsers (@duration: 0.3s, @property: all, @easing: ease-out) {
+    -webkit-transition: @property @duration @easing;
+    -moz-transition: @property @duration @easing;
+    -ms-transition: @property @duration @easing; /* IE10 is actually unprefixed */
+    -o-transition: @property @duration @easing;
+    transition: @property @duration @easing;
+}
+
+
+// Borders
+
+.col-xs-12 {
+
+    & > .border-dotted--blue {
+        background: url('@{media-path}Global Images/blue-dot-border.png') repeat-x;
+        height: 2px;
+        margin: 15px 0 15px;
+    }
+
+    & > .border-solid--grey {
+        background: #A0A0A2;
+        height: 1px;
+        margin: 15px 0 15px;
+    }
+}
+
+.col-xs-7 > .border-dotted--blue.search-context {
+    background: url('@{media-path}Global Images/blue-dot-border.png') repeat-x;
+    height: 2px;
+    margin-top: 41px;
+}
+
+.underline--dotted-blue {
+    &:after {
+        content: "";
+        background: url('@{media-path}Global Images/blue-dot-border.png') repeat-x;
+        display: block;
+        height: 2px;
+        margin: 10px 0 8px;
+    }
+}
+
+.underline--solid-grey {
+    border-bottom: solid 1px #dcdddd;
+    padding-bottom:8px;
+}
+
+h1.underline--dotted-blue {
+    &:after {
+        content: "";
+        background: url('@{media-path}Global Images/blue-dot-border.png') repeat-x;
+        display: block;
+        height: 2px;
+        margin: 25px 0 7px;
+    }
+}
+
+h1.without--underline--dotted-blue {
+    &:after {
+        content: "";
+        display: block;
+        height: 2px;
+        margin: 25px 0 7px;
+    }
+}
+
+.dotted-blue-border--top {
+    &:before {
+        content: "";
+        background: url('@{media-path}Global Images/blue-dot-border.png') repeat-x;
+        background-size: 4px;
+        height: 2px;
+        display: block;
+        width: 100%;
+    }
+
+    p:first-child {
+        margin-top: 20px;
+    }
+}
+
+.dotted-blue-border--bottom {
+    &:after {
+        content: "";
+        background: url('@{media-path}Global Images/blue-dot-border.png') repeat-x;
+        background-size: 4px;
+        height: 2px;
+        display: block;
+        margin: 18px 0 16px;
+        width: 100%;
+    }
+}
+
+.dotted-blue-border--top-gallery(@width: 100%) {
+    &:before {
+        content: "";
+        background: url('@{media-path}Global Images/blue-dot-border.png') repeat-x;
+        background-size: 4px;
+        height: 2px;
+        display: block;
+        width: @width;
+    }
+}
+
+.dotted-blue-border--top-bottom(@width: 100%) {
+    &:before {
+        content: "";
+        background: url('@{media-path}Global Images/blue-dot-border.png') repeat-x;
+        background-size: 4px;
+        height: 2px;
+        display: block;
+        width: @width;
+    }
+
+    &:after {
+        content: "";
+        background: url('@{media-path}Global Images/blue-dot-border.png') repeat-x;
+        background-size: 4px;
+        height: 2px;
+        display: block;
+        width: @width;
+    }
+}
+
+.dotted-blue-border--left-right(@height: 100px) {
+    &:before {
+        content: "";
+        background: url('@{media-path}Global Images/blue-dot-border.png');
+        background-size: 4px;
+        display: inline-block;
+        height: @height;
+        padding: 2px;
+        position: absolute;
+        top: 2px;
+        width: 2px;
+    }
+
+    &:after {
+        content: "";
+        background: url('@{media-path}Global Images/blue-dot-border.png');
+        background-size: 4px;
+        display: inline-block;
+        height: @height;
+        padding: 2px;
+        position: absolute;
+        right: -2px;
+        top: 2px;
+        width: 2px;
+    }
+}
+
+.dotted-blue-border--left(@height: 100px) {
+    &:before {
+        content: "";
+        background: url('@{media-path}Global Images/blue-dot-border.png');
+        background-size: 4px;
+        display: inline-block;
+        height: @height;
+        padding: 2px;
+        position: absolute;
+        top: 2px;
+        width: 2px;
+    }
+}
+
+// Containers
+
+.column-heading {
+    background: #f1f1f1;
+    .color--blue;
+    font-family: DINPro-Bold;
+    letter-spacing: 1px;
+    margin: 0;
+    padding: 12px 0 11px;
+    position: relative;
+
+    &:after {
+        content: "";
+        display: block;
+        height: 10px;
+        position: absolute;
+        width: 100%;
+        border-bottom: solid 1px #000;
+    }
+}
+
+.column-section {
+    .cross-browser-gradient(#f5f6f8, #fff);
+    min-height: 120px;
+    padding: 25px 9px 15px;
+
+    p {
+        margin-top: -3px;
+    }
+}
+
+.column-section--rows {
+    .cross-browser-gradient(#f5f6f8, #fff);
+
+    div.row-item {
+        &:after {
+            background-size: 4px;
+        }
+
+        &:first-child {
+            padding-top: 8px;
+        }
+
+        a {
+            padding: 12px 9px 9px;
+            display: inline-block;
+        }
+
+        p {
+            padding-left: 9px;
+        }
+
+        div.expandee a {
+
+            display: block;
+            margin-left: 40px;
+            padding: 0 0 3px;
+        }
+    }
+}
+
+.carousel-indicator {
+    font-size: 0;
+    height: 13px;
+    margin: 0 auto;
+    position: relative;
+    text-align: center;
+    z-index: 4;
+
+    .indicator {
+        background: url('@{img-path}sprites/carousel_ux.png');
+        background-position: -10px -41px;
+        cursor: pointer;
+        display: none;
+        height: 13px;
+        margin: 0 2px;
+        width: 13px;
+
+        &.available {
+            display: inline-block;
+        }
+
+        &.current {
+            background-position: -10px -9px;
+        }
+    }
+}
+
+
+// Buttons
+.btn {
+
+    .shiny-btn(#232324, #080e0d);
+    border-radius: 0;
+    &:focus {
+        outline-color: @color-luciferBlue;
+    }
+
+    &.btn-primary {
+        background-color: black;
+        border: 1px solid #7a7c7b;
+    }
+
+    &.btn-xs {
+        font-size: 11px;
+        padding: 4px 16px 4px;
+    }
+}
+.press-article.col-xs-4 {
+    height: 100px;
+}
+
+.download-cb {
+	position: relative;
+}

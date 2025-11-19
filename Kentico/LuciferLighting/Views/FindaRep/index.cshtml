@@ -1,0 +1,69 @@
+﻿@model IEnumerable<LuciferLighting.Models.FindaRepViewModel>
+@using CMS.Helpers;
+@using System.Collections.Generic;
+@{
+    ViewBag.Title = @ResHelper.GetString("common.findaRep");
+}
+<div class="find-a-rep-wrap">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h1>@ResHelper.GetString("common.findaRep").Replace("-", " ")</h1>
+                <div style="margin-bottom: 20px;" class="title-bdr"> </div>
+                <div class="find-a-rep" style="left: 0px; top: 0px;width:100%;">
+                    <img src="~/assets/img/About_Us_Our_Projects_Map.png" class="ready"/>
+                </div>
+                <div style="margin-bottom: 20px;" class="title-bdr"> </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-md-6">
+                <p class="text-description">
+                    Lucifer Lighting products are available through a global network of distributors. To find the one closest to you, select your region from the drop down menu, and then, if appropriate, your state or province.
+                </p>
+                <select id="selectRep">
+                    <option value="" selected disabled hidden>Choose a State/Province</option>
+                    @{Dictionary<int, string> list = new Dictionary<int, string>();
+                        foreach (var item in Model)
+                        {
+                            if (!list.ContainsValue(item.RepState))
+                            {
+                                list.Add(item.ItemID, @item.RepState);
+                            }
+
+                        }
+                        foreach (var key in list.Keys)
+                        {
+                            var state = "";
+                            list.TryGetValue(key, out state);
+                            var disabled = Model.Where(e => e.ItemID == key).FirstOrDefault().NoAction ? "disabled" : "";
+                            <option @disabled value="@key">@state</option>
+                        }
+                        
+                    }
+                </select>
+                @*<p>@item.RepState</p>*@
+            </div>
+            <div id="display-address" class="col-12 col-md-6 ">
+                @{
+                    foreach (var item in Model)
+                    {
+                <address style="display:none" data-state="@item.RepState">
+                    <span class="rep-name">@item.RepName</span>
+                    <span class="rep-address">@item.RepAddress</span>
+                    <span class="rep-address">@item.RepAddress2</span>
+                    <span class="rep-address">@item.RepAddress3</span>
+                    <span class="rep-address">@item.RepAddress4</span>
+                    <span>Phone: @item.RepPhone</span>
+                    <span>Fax: @item.RepFax</span>
+                    <a href="mailto:@item.RepContact">@item.RepContact</a>
+                    <a target="_blank" href="//@item.RepWebsite">@item.RepWebsite</a>
+                    <br>
+                </address>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

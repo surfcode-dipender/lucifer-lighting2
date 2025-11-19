@@ -1,0 +1,148 @@
+﻿@model LuciferLighting.Models.ContactUsFormViewModel
+
+<!--  section title start -->
+<div class="page-title mt">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="section-title">
+                    <h6>Contact us</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--  section title end -->
+<!--  contact area start -->
+<div class="contact-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="contact-left">
+                    <div class="contact-left-single">
+                        <h5>PRODUCT SUPPORT</h5>
+                        <p>For technical inquiries related to specific products, please contact:</p>
+                        <a href="mailto:productsupport@luciferlighting.com">productsupport@luciferlighting.com</a>
+                    </div>
+                    <div class="contact-left-single">
+                        <h5>MARKETING</h5>
+                        <p>For media inquiries or additional information on products, please contact:</p>
+                        <a href="mailto:marketing@luciferlighting.com">marketing@luciferlighting.com</a>
+                    </div>
+                    <div class="contact-left-single">
+                        <h5>SALES</h5>
+                        <p>For inquiries in the US or Canada, browse our <a href="#">Find a Rep</a> page to search among our dedicated network of sales representatives in North America.</p>
+                    </div>
+                    <div class="contact-left-single">
+                        <h5>HEADQUARTERS</h5>
+                        <p>Lucifer Lighting Company</p>
+                        <p>3750 IH35 North</p>
+                        <p>San Antonio, TX 78219</p>
+                        <p>Phone: +1 210 227 7329</p>
+                        <p>Fax: +1 210 227 4967</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="contact-form">
+                    @if (Convert.ToString(ViewBag.Message) == "Saved")
+                    {
+                        <Span>Thank you for contacting us.</Span>
+                    }
+                    else
+                    {
+                     using (Html.BeginForm("Fill", "ContactUsForm", FormMethod.Post))
+                     {
+                        @Html.AntiForgeryToken()
+
+                        <form action="">
+                            <div class="row">
+                                <div class="col-12">
+                                    <h5>GENERAL INQUIRIES</h5>
+                                </div>
+                                <div class="col-6">
+                                    @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @placeholder = "First Name" } })
+                                    @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-6">
+                                    @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @placeholder = "Last Name" } })
+                                    @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @placeholder = "Email" } })
+                                    @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                                </div>
+
+                                <div class="col-md-12">
+                                    @Html.EditorFor(model => model.Company, new { htmlAttributes = new { @placeholder = "Company" } })
+                                    @Html.ValidationMessageFor(model => model.Company, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.EditorFor(model => model.City, new { htmlAttributes = new { @placeholder = "City" } })
+                                    @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-6">
+                                    @Html.EditorFor(model => model.State, new { htmlAttributes = new { @placeholder = "State" } })
+                                    @Html.ValidationMessageFor(model => model.State, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-6">
+                                    @Html.EditorFor(model => model.Country, new { htmlAttributes = new { @placeholder = "Country" } })
+                                    @Html.ValidationMessageFor(model => model.Country, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @placeholder = "Phone" } })
+                                    @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.EditorFor(model => model.Interests, new { htmlAttributes = new { @placeholder = "Interests" } })
+                                    @Html.ValidationMessageFor(model => model.Interests, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="contact-checkbox">
+                                        <p>How did you hear about us?</p>
+                                        @Html.EditorFor(model => model.Tradeshow, new { htmlAttributes = new { @class = "" } })
+                                        <label for="Tradeshow">Tradeshow</label>
+                                        @Html.EditorFor(model => model.Magazine, new { htmlAttributes = new { @class = "" } })
+                                        <label for="Magazine">Magazine</label>
+                                        @Html.EditorFor(model => model.WebSearch, new { htmlAttributes = new { @class = "" } })
+                                        <label for="WebSearch">Web Search</label>
+                                        @Html.EditorFor(model => model.Advertisement, new { htmlAttributes = new { @class = "" } })
+                                        <label for="Advertisement">Advertisement</label>
+                                        @Html.EditorFor(model => model.Recommendation, new { htmlAttributes = new { @class = "" } })
+                                        <label for="Recommendation">Recommendation</label>
+                                    </div>
+                                    <div class="contact-checkbox bg2">
+                                        <p>Profession?</p>
+                                        @Html.EditorFor(model => model.Architect, new { htmlAttributes = new { @class = "" } })
+                                        <label for="Architect">Architect</label>
+                                        @Html.EditorFor(model => model.Contractor, new { htmlAttributes = new { @class = "" } })
+                                        <label for="Contractor">Contractor</label>
+                                        @Html.EditorFor(model => model.DistributorRepresentative, new { htmlAttributes = new { @class = "" } })
+                                        <label for="DistributorRepresentative">Distributor/Representative</label>
+                                        @Html.EditorFor(model => model.Engineer, new { htmlAttributes = new { @class = "" } })
+                                        <label for="Engineer">Engineer</label>
+                                        @Html.EditorFor(model => model.InteriorDesigner, new { htmlAttributes = new { @class = "" } })
+                                        <label for="InteriorDesigner">Interior Designer</label>
+                                        @Html.EditorFor(model => model.LandscapeArchitect, new { htmlAttributes = new { @class = "" } })
+                                        <label for="LandscapeArchitect">Landscape Architect</label>
+                                        @Html.EditorFor(model => model.LightingDesigner, new { htmlAttributes = new { @class = "" } })
+                                        <label for="LightingDesigner">Lighting Designer</label>
+                                        @Html.EditorFor(model => model.Other, new { htmlAttributes = new { @placeholder = "Other" } })
+                                        @Html.ValidationMessageFor(model => model.Other, "", new { @class = "text-danger" })
+
+                                        <div class="submit_form_">
+                                            <input type="submit" value="Submit" class="btn btn-default" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                     }
+                    }
+                   </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--  contact area end -->
+

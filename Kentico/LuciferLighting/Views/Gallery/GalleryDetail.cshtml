@@ -1,0 +1,137 @@
+﻿@model LuciferLighting.Models.GalleryViewModel
+@using CMS.Helpers
+@{
+    ViewBag.Title = Model.GalleryName;
+    var photoCredit = "";
+    var partNumber = "";
+}
+
+<div class="page-title mt">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="section-title">
+                    <h1>@*@ResHelper.GetString("common.gallery") /*@ @Model.GalleryName</h1>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div style="margin-bottom: 20px;" class="title-bdr">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--  section title end -->
+<!--  gallery details area start -->
+<div class="gallery-details-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="back-gallery">
+                    <a href="/Gallery"><i class="zmdi zmdi-chevron-left"></i> @ResHelper.GetString("common.back")</a>
+                </div>
+                <div class="gallery-details-slide">
+                    @{ if (Model.imageGalleryImageViewModel != null)
+                        {
+                            int t1 = 0; 
+                            foreach (var image in Model.imageGalleryImageViewModel)
+                            {
+                                <a data-lightbox="@t1" href="@image.FullSize" data-index="@t1" class="single_popup">
+                                    <img data-caption="@ResHelper.GetString("common.Photo")" data-partnumbercaption="@ResHelper.GetString("common.PartNumber")" data-partNumber="@image.PartNumber" data-photo="@image.PhotoCredit" src="@image.FullSize" alt="@Model.GalleryName">
+                                </a>
+                            }
+                        }
+                        else
+                        {
+                            //Add default image if there is  no image found
+                            <a data-lightbox="@Model.GalleryName" href="/assets/img/gallery-img2.png">
+                                <img src="/assets/img/gallery-img2.png" alt="@Model.GalleryName">
+                            </a>
+                        }
+                    }
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="gallery-information">
+                    <div class="col-md-6 col-sm-12 leftSection">
+                        <ul id="ulGalleryInfo">
+                            @if (!string.IsNullOrEmpty(Model.galleryImageViewModel.Location))
+                            {
+                                <li><strong>@ResHelper.GetString("common.location"):</strong> @Model.galleryImageViewModel.Location</li>
+                            }
+
+                            @if (!string.IsNullOrEmpty(Model.galleryImageViewModel.LightingDesign))
+                            {
+                                <li><strong>@ResHelper.GetString("common.lightingdesign"):</strong> @Model.galleryImageViewModel.LightingDesign</li>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.galleryImageViewModel.Architecture))
+                            {
+                                <li><strong>@ResHelper.GetString("common.architecture"):</strong> @Model.galleryImageViewModel.Architecture</li>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.galleryImageViewModel.InteriorDesign))
+                            {
+                                <li><strong>@ResHelper.GetString("common.InteriorDesign"):</strong> @Model.galleryImageViewModel.InteriorDesign</li>
+                            }
+                            @if (Model.imageGalleryImageViewModel != null && Model.imageGalleryImageViewModel.Count > 0)
+                            {
+                                if (string.IsNullOrEmpty(Model.imageGalleryImageViewModel[0].PhotoCredit))
+                                {
+                                    <li class="liPhotoCredit"></li>
+                                }
+                                else
+                                {
+                                    <li class="liPhotoCredit"><strong>@ResHelper.GetString("common.Photo"):</strong> @Model.imageGalleryImageViewModel[0].PhotoCredit</li>
+                                }
+                                if (string.IsNullOrEmpty(Model.imageGalleryImageViewModel[0].PartNumber))
+                                {
+                                    <li class="liPartNumber"></li>
+                                }
+                                else
+                                {
+                                    <li class="liPartNumber"><strong>@ResHelper.GetString("common.PartNumber"):</strong> @Model.imageGalleryImageViewModel[0].PartNumber</li>
+                                }
+                            }
+                            @if (!string.IsNullOrEmpty(Model.galleryImageViewModel.ImagesDownload))
+                            {
+                                <li class="btn btn-link hdimageDownloadlink">
+                                    <i class="zmdi zmdi-download"></i>   <a href="@Model.galleryImageViewModel.ImagesDownload"> @ResHelper.GetString("common.ImagesDownload")</a>
+                                </li>
+                            }
+
+                        </ul>
+                    </div>
+                    <div class="col-md-6 col-sm-12 rightSection">
+                        
+                        @{
+                            if (Model.imageGalleryImageViewModel != null)
+                            {
+                                foreach (var item in Model.imageGalleryImageViewModel)
+                                {
+                                    if (!string.IsNullOrEmpty(item.SpecSheet))
+                                    {
+                                        <a href="@item.SpecSheet" title="@Model.GalleryName" target="_blank"><i class="glyphicon glyphicon-download"></i>@ResHelper.GetString("gallery.specsheet", string.Empty)</a>
+                                    }
+                                }
+                            }
+                        }
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        @*products*@
+        @if (Model.relatedProductViewModel != null && Model.relatedProductViewModel.Count > 0)
+        {
+            @Html.Partial("_RelatedProducts", Model.relatedProductViewModel)
+        }
+
+    </div>
+</div>
+<!--  gallery details area end -->

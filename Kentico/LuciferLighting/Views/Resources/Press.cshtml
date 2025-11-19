@@ -1,0 +1,72 @@
+﻿@model LuciferLighting.Models.PressResourcesViewModel
+@using CMS.Helpers
+@{
+    ViewBag.Title = Model.Title;// @ResHelper.GetString("common.resources")+" - "+ @ResHelper.GetString("common.press");
+}
+
+<!--  section title start -->
+<div class="page-title mt">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="section-title">
+                    <h1>@Model.Title.ToUpper() </h1>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="title-bdr">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--  section title end -->
+<!--  press area start -->
+<div class="press-area">
+    <div class="container">
+        <div class="row">
+            @{
+                if (Model != null && Model.listPressResourcesViewModel != null && Model.listPressResourcesViewModel.Count > 0)
+                {
+                    foreach (var pa in Model.listPressResourcesViewModel)
+                    {
+                        <div class="col-md-6 col-lg-4">
+                            <div class="single-press">
+                                <div class="press-img">
+                                    <div class="press-img-table">
+                                        <a target="_blank" href="@pa.Link">
+                                            @if (string.IsNullOrEmpty(pa.Image))
+                                            {
+                                                <img src="/assets/img/press-logo.png" alt="Logo">
+                                            }
+                                            else
+                                            {
+                                                <img src="@pa.Image" alt="Press Image">
+                                            }
+                                        </a>
+                                    </div>
+                                </div>
+                                <h5>@pa.Title</h5>
+                                @if (!string.IsNullOrEmpty(pa.Name))
+                                {
+                                    <span>@pa.Name</span>
+                                }
+                                <span>@pa.Date</span>
+                                <a target="_blank" href="@pa.Link">@pa.LinkText</a>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div id="NoResultFound">
+                        @ResHelper.GetString("common.noresultfound")
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+<!--  press area end -->

@@ -1,0 +1,16 @@
+﻿@model LuciferLighting.Models.SearchViewModel
+@using CMS.Helpers
+
+
+@{
+    foreach (var tg in Model.TechGuideResourcesList)
+    {
+        <div class="search-results-list">
+            <a target="_blank" href="@tg.ResourceAsset">@tg.ResourceName</a>
+            <a target="_blank" href="@tg.ResourceAsset"><i class="zmdi zmdi-download"></i></a>
+        </div>
+    }
+    <div id="NoResultFound" class="display-none">
+        @ResHelper.GetString("common.noresultfound")
+    </div>
+}

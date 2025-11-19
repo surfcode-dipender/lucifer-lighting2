@@ -1,0 +1,66 @@
+﻿@model LuciferLighting.Models.SearchViewModel
+@using CMS.Helpers
+@using CMS.DataEngine;
+
+@{
+    //Default image path
+    var imagePath = "/assets/img/gallery-img2.png";
+    var pageSize = SettingsKeyInfoProvider.GetIntValue("search_pagesize");
+    var queryString = Request.Url.Query.Contains("currenttab") ? Request.Url.Query : Request.Url.Query + "&currenttab=project";
+    queryString = queryString.Contains("viewall") ? queryString : queryString + "&viewall=all";
+    
+}
+
+@{
+
+    if (Model.GalleryCount > 0 && TempData["ViewAll"] == null)
+    {
+        <div class="col-md-12">
+            <div class="search-pagination text-right">
+
+                <div class="pagination-inner">
+                    @Html.Action("Paging", "Paging", new { totalRecords = Model.GalleryCount, pageSize = pageSize })
+                </div>
+
+                <span class="mleft20">@Model.GalleryCount @ResHelper.GetString("common.projectsfound") </span>
+                @if (Model.GalleryCount > pageSize)
+                {
+                    <a href="@queryString" class="view-alll">@ResHelper.GetString("common.viewall")</a>
+                }
+            </div>
+        </div>
+    }
+}
+
+<div class="row">
+    @*GalleryList*@
+    @if (Model.ProjectList != null && Model.ProjectList.Count() > 0)
+    {
+        foreach (var galleryModel in Model.ProjectList)
+        {
+            imagePath = (galleryModel.imageGalleryImageViewModel != null && galleryModel.imageGalleryImageViewModel.Count > 0) ? galleryModel.imageGalleryImageViewModel[0].FullSize : imagePath;
+            <div class="col-4 col-md-2">
+                <div class="single-search-result">
+                    <a href="@galleryModel.galleryImageViewModel.NodeAliasPath">
+                        <img src="@imagePath" alt="Search results image">
+                    </a>
+                    <a href="@galleryModel.galleryImageViewModel.NodeAliasPath">
+                        <b>
+                            @galleryModel.GalleryName
+                        </b>
+                    </a><br />
+                    <a href="@galleryModel.galleryImageViewModel.NodeAliasPath">
+                        <span>
+                            @galleryModel.galleryImageViewModel.NodeName
+                        </span>
+                    </a>
+                </div>
+            </div>
+        }
+        <input type="hidden" id="projectCount" value="@Model.GalleryCount" />
+    }
+    <div id="NoResultFound" class="display-none">
+        @ResHelper.GetString("common.noresultfound")
+    </div>
+</div>
+

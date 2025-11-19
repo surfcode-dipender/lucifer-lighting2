@@ -1,0 +1,145 @@
+﻿//
+// bootstrap-overrides.less
+// ---------------------------------------------------------------------
+
+
+// Colors
+
+@body-bg: #fff;
+@text-color: @color-luciferBlack;
+@link-color: @color-luciferBlue;
+@link-hover-color: @color-luciferLight;
+
+
+// Typography
+
+@font-size-base: 12px;
+@font-family-sans-serif: @din-reg;
+
+// HACK - Fix jagged fonts in Chrome and Opera (typically only a Windows problem)
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+    h1, h2, h3, h4, p, small, body {
+        -webkit-text-stroke: 0.3px;
+    }
+
+    // Except, don't apply this hack within CMS Desk - it's nearly unreadable
+    body.DesignMode, #CMSHeaderDiv {
+
+        &, h1, h2, h3, h4, p, small {
+            -webkit-text-stroke: 0;
+        }
+    }
+
+    // Also, don't apply it to certain form elements
+    input[type='file'] {
+        -webkit-text-stroke: 0;
+    }
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+small {
+    font-size: 9px;
+    -webkit-text-stroke: .5px;
+}
+
+p.muted, span.muted {
+    color: @color-luciferLight;
+}
+
+:focus {
+    outline-color: @color-luciferBlue !important;
+}
+
+
+// Headings
+
+@headings-font-family: @din-reg;
+@font-size-h1: 27px;
+@font-size-h2: 21px;
+@font-size-h3: 18px;
+@font-size-h4: 14px;
+@font-size-h5: 12px;
+
+h1, h3 {
+    font-weight: normal;
+}
+
+h2, h4 {
+    font-family: @din-bold;
+}
+
+h3 {
+    letter-spacing: @letterspace-Wider;
+}
+
+
+// Forms
+
+@input-border-focus: transparent;
+
+input[type='text'], input[type='search'] {
+    border-radius: 0;
+    -webkit-appearance: none;
+    -webkit-border-radius: 0px;
+    &:focus {
+        border-color: @color-luciferBlue;
+    }
+}
+
+input[type='checkbox'] {
+    cursor: pointer;
+    opacity: 0;
+}
+
+input[type='checkbox'] + label {
+    cursor: pointer;
+    font-weight: normal;
+}
+
+input[type='checkbox'] + label:before {
+	content: " ";
+	background: url('@{img-path}sprites/check_radio_ux.png');
+	background-position: 0 -14px;
+	cursor: pointer;
+	display: inline-block;
+	width: 13px;
+	height: 14px;
+	margin: -4px 8px 0 0;
+	vertical-align: middle;
+	position: absolute;
+	left: 0px;
+	top: 5px;
+}
+
+.alt-check input[type='checkbox'] + label:before {
+	content: " ";
+	background: url('@{img-path}sprites/check_radio_ux.png');
+	background-position: 0 -14px;
+	cursor: pointer;
+	display: inline-block;
+	width: 13px;
+	height: 14px;
+	margin: -4px 8px 0 0;
+	vertical-align: middle;
+	position: relative;
+	left: auto;
+	top: auto;
+}
+
+input[type='checkbox']:checked + label:before, input.isChecked + label:before {
+    background-position: 0 0;
+}
+
+
+// Disable responsiveness
+
+.container {
+    max-width: none !important;
+    padding-left: 40px;
+    padding-right: 40px;
+    width: 1366px;
+}
+@grid-float-breakpoint: 0;

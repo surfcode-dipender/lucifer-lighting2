@@ -1,0 +1,80 @@
+﻿@model LuciferLighting.Models.ProductsLandingViewModel
+@using CMS.Helpers;
+@{
+    ViewBag.Title = Model.DocumentName;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var addedCategories = "";
+    var addedCategories2 ="";
+    var isInterNational = Convert.ToString(Request.QueryString["int"]) == "true" ? true : false;
+    var productQS = isInterNational ? "?int=true" : "";
+}
+
+<!--  section title start -->
+<div class="page-title mt">
+    <div class="container">
+        <div class="row">
+            <div class="col-6">
+                <div class="section-title">
+                    <h1>@Model.DocumentName</h1>  
+                </div>
+            </div>
+            @*<div class="col-6">
+                <div class="search-box product-search">
+                    <a href="/ProductFinder" style="color:#75d2ed">Product Finder</a>
+                    <a class="search-icon" href="/ProductFinder">&nbsp;</a>
+                </div>
+            </div>*@
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="title-bdr cs">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="product-drop">
+                    <select name="SelectProduct" id="SelectProduct" onchange="javascript:location.href = this.value;">
+                        <option value="#">@ResHelper.GetString("common.SELECTPRODUCT")</option>
+                        @foreach (var itemOuter in Model.productFamilyDDLVM)
+                        {
+                            if (!addedCategories2.Contains(itemOuter.Category))
+                            {
+                                <optgroup label="@itemOuter.Category">
+                                    @foreach (var item in Model.productFamilyDDLVM)
+                                    {
+                                        if (itemOuter.Category == item.Category)
+                                        {
+                                            <option value="@item.NodeAliasPath@productQS">@item.Name</option>
+                                        }
+                                    }
+                                </optgroup>
+                                addedCategories2 += itemOuter.Category + ",";
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--  section title end -->
+<!--  product area start -->
+<div class="product-area">
+    <div class="container">
+            <div class="row">
+                @foreach (var item in Model.productFamilyVM)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <a href="~@item.NodeAliasPath@productQS" class="product-single">
+                            <h5>@item.Name</h5>
+                            <img src="@item.ListingImage" alt="@item.Name">
+                            @Html.Raw(item.ListingDetails)
+                        </a>
+                    </div>
+                }
+            </div>
+       </div>
+</div>
+<!--  product area end -->
+

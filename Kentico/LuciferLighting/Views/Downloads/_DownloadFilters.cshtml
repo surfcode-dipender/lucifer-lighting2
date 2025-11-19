@@ -1,0 +1,161 @@
+﻿@using CMS.CustomTables.Types.Customtable_lucifer;
+@using CMS.CustomTables;
+@using CMS.DataEngine;
+@using CMS.Helpers;
+@using System.Text.RegularExpressions;
+@using System.Web;
+@{ 
+    var isInterNational =  false;
+    var currentCulture = !string.IsNullOrEmpty(CultureHelper.GetOriginalPreferredCulture()) ? CultureHelper.GetOriginalPreferredCulture() : CultureHelper.PreferredUICultureInfo.Name;
+    isInterNational = currentCulture == "en-GB" ? true : false;
+    var inthidden = isInterNational ? "true" : "false";
+    var apertureFamilyClass = isInterNational ? "apertureFamilyInt" : "apertureFamilyDom";
+}
+<input type="hidden" id="isInterNational" value="@inthidden" />
+<div class="pro-tab">
+    <h4>@ResHelper.GetString("lucifer.download.sortbyproducttitle") </h4>
+    <div class="accordion2" id="accordionExample">
+
+        @{
+            var url = CMSHttpContext.Current.Request.QueryString.ToString().ToLower();
+            string customTableClassName = ProductFilterOptionsItem.CLASS_NAME;
+            DataClassInfo customTable = DataClassInfoProvider.GetDataClassInfo(customTableClassName);
+            var CurrentKey = "";
+            if (customTable != null)
+            {
+                var whereClause = "IncludeInDownloads = 'True'";
+                var productTypes = CustomTableItemProvider.GetItems(customTableClassName, whereClause).WhereLike("FilterCategory", "ProductType").OrderBy("FilterOrder  ASC");
+                var apertureFamily = CustomTableItemProvider.GetItems(customTableClassName, whereClause).WhereLike("FilterCategory", apertureFamilyClass).OrderBy("FilterOrder  ASC");
+                var surfaceMountType = CustomTableItemProvider.GetItems(customTableClassName, whereClause).WhereLike("FilterCategory", "SurfaceMountType").OrderBy("FilterOrder  ASC");
+                var pathwayOptions = CustomTableItemProvider.GetItems(customTableClassName, whereClause).WhereLike("FilterCategory", "PathwayOptions").OrderBy("FilterOrder  ASC");
+
+                //===================================Product Type====================================
+                if (productTypes.Count > 0)
+                {
+
+                    <div class="card">
+                        <div class="card-header" id="headingOne">
+                            <h2 class="mb-0">
+                                <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">@ResHelper.GetString("lucifer.download.producttypetitle")</button>
+                            </h2>
+                        </div>
+                        <div id="collapseOne" class="collapse ProductType" aria-labelledby="headingOne" data-parent="#accordionExample">
+                            <div class="card-body">
+                                @{                                   
+                                    int counter = 1;
+                                    foreach (var item in productTypes)
+                                    {
+                                        CurrentKey = url.Replace("+", " ").Replace("%20", " ").ToLower().Contains(item["FilterOption"].ToString().ToLower()) ? "checked" : "";
+                                        <div class="single-acc-checbox">
+                                            <input id="che1_@item["FilterCategory"]@counter" data-value="@item["FilterOptionValue"]" type="checkbox" @CurrentKey data-content="@item["FilterCategory"]" data-loading-text="@item.ItemID" />
+                                            <label for="che1_@item["FilterCategory"]@counter">@item["FilterOption"]</label>
+                                        </div>
+                                        counter++;
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                //===================================Product Type END====================================
+                //===================================Aperture Family====================================
+                if (apertureFamily.Count > 0)
+                {
+
+                    <div class="card">
+                        <div class="card-header" id="headingTwo">
+                            <h2 class="mb-0">
+                                <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">@ResHelper.GetString("lucifer.download.aperturefamilytitle")</button>
+                            </h2>
+                        </div>
+                        <div id="collapseTwo" class="collapse @apertureFamilyClass" aria-labelledby="headingTwo" data-parent="#accordionExample">
+                            <div class="card-body">
+                                @{
+                                    int counter = 1;
+                                    url = System.Web.HttpUtility.ParseQueryString(url).ToString().Replace("+"," ");
+                                    foreach (var item in apertureFamily)
+                                    {
+                                        CurrentKey = url.Replace("+", " ").Replace("%20", " ").ToLower().Contains(HttpUtility.UrlEncode(item["FilterOption"].ToString()).ToLower().Replace("+", " ")) ? "checked" : "";
+                                        <div class="single-acc-checbox">
+                                            <input id="che1_@item["FilterCategory"]@counter" data-value="@item["FilterOptionValue"]" type="checkbox" @CurrentKey data-content="@item["FilterCategory"]" data-loading-text="@item.ItemID">
+                                            <label for="che1_@item["FilterCategory"]@counter">@Html.Raw(item["FilterOption"])</label>
+                                        </div>
+                                        counter++;
+                                    }
+
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                }
+
+                //===================================Product Type END====================================
+
+                //===================================SURFACE MOUNT TYPE====================================
+                if (surfaceMountType.Count > 0)
+                {
+                    <div class="card">
+                        <div class="card-header" id="headingThree">
+                            <h2 class="mb-0">
+                                <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">@ResHelper.GetString("lucifer.download.surfacemounttypetitle")</button>
+                            </h2>
+                        </div>
+                        <div id="collapseThree" class="collapse surfaceMountType" aria-labelledby="headingThree" data-parent="#accordionExample">
+                            <div class="card-body">
+                                @{
+                                    int counter = 1;
+                                    foreach (var item in surfaceMountType)
+                                    {
+                                        CurrentKey = url.Replace("+", " ").Replace("%20", " ").ToLower().Contains(item["FilterOption"].ToString().ToLower()) ? "checked" : "";
+                                        <div class="single-acc-checbox">
+                                            <input data-value="@item["FilterOptionValue"]" id="che1_@item["FilterCategory"]@counter" type="checkbox" @CurrentKey data-content="@item["FilterCategory"]" data-loading-text="@item.ItemID">
+                                            <label for="che1_@item["FilterCategory"]@counter">@item["FilterOption"]</label>
+                                        </div>
+                                        counter++;
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                //===================================SURFACE MOUNT TYPE END====================================
+
+                //===================================PATHWAY OPTIONS====================================
+                if (pathwayOptions.Count > 0)
+                {
+                    <div class="card">
+                        <div class="card-header" id="headingfour">
+                            <h2 class="mb-0">
+                                <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapsefour" aria-expanded="false" aria-controls="collapsefour">@ResHelper.GetString("lucifer.download.pathwayoptiontitle")</button>
+                            </h2>
+                        </div>
+                        <div id="collapsefour" class="collapse pathwayOptions" aria-labelledby="headingfour" data-parent="#accordionExample">
+                            <div class="card-body">
+                                @{
+                                    int counter = 1;
+                                    foreach (var item in pathwayOptions)
+                                    {
+                                        CurrentKey = url.Replace("+", " ").Replace("%20", " ").ToLower().Contains(item["FilterOption"].ToString().ToLower()) ? "checked" : "";
+                                        <div class="single-acc-checbox">
+                                            <input id="che1_@item["FilterCategory"]@counter" data-value="@item["FilterOptionValue"]" type="checkbox" @CurrentKey data-content="@item["FilterCategory"]" data-loading-text="@item.ItemID">
+                                            <label for="che1_@item["FilterCategory"]@counter">@item["FilterOption"]</label>
+                                        </div>
+                                        counter++;
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                //===================================PATHWAY OPTIONS END====================================
+
+
+            }
+        }
+    </div>
+    
+</div>

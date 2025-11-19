@@ -1,0 +1,4 @@
+﻿<%@ Control Language="C#" AutoEventWireup="true" Inherits="CMS.Controls.CMSTransformation" %><%@ Register TagPrefix="cms" Namespace="CMS.Controls" Assembly="CMS.Controls" %>
+<%@ Register TagPrefix="cc1" Namespace="CMS.Controls" Assembly="CMS.Controls" %><a class="social-btn pinterest" target="_blank" href="http://pinterest.com/pin/create/button/?url=<%# GetAbsoluteUrl(GetDocumentUrl(), Eval("SiteName")) %>&media=<%# GetAbsoluteUrl(Eval<string>("FullSize"), Eval("SiteName")) %>"></a>
+<a class="social-btn email" href="mailto:?subject=Lucifer%20Lighting%20-%20<%# HTMLEncode(StripTags(Eval<string>("Description"))) %>&body=<%# GetAbsoluteUrl(GetDocumentUrl(), Eval("SiteName")) %>"></a>
+<a class="social-btn download" download href="<%# GetAbsoluteUrl(Eval<string>("FullSize"), Eval("SiteName")) %>"></a><cc1:CMSEditModeButtonEditDelete runat="server" id="btnEditDeleteAutoInsert" Path='<%# Eval("NodeAliasPath") %>' AddedAutomatically="True" EnableByParent="True"   />

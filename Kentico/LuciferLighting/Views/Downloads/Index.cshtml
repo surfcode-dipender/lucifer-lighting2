@@ -1,0 +1,55 @@
+﻿@using CMS.Helpers;
+@model LuciferLighting.Models.CommonProductModel
+@{
+    ViewBag.Title = ResHelper.GetString("lucifer.download.title");
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!--  Header area end -->
+<!--  section title start -->
+<div class="page-title mt">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="section-title">
+                    <h1>@ResHelper.GetString("lucifer.download.title")</h1>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="title-bdr">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--  section title end -->
+<!--  Download area start -->
+<div class="download-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="download-left">
+                    <div class="download-search-form">
+                        <h4>@ResHelper.GetString("lucifer.download.search")</h4>
+                        <input type="search" placeholder="@ResHelper.GetString("lucifer.download.modelnumber")" class="search-text-download">
+                        <button type="button" class="download-search"><i class="fa fa-search"></i></button>
+                    </div>
+
+                    @*==============Left Filters==========================*@
+                    @Html.Partial("_DownloadFilters")
+
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="download-right">
+                    @Html.Partial("_downloadProductList", Model)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--  Download area end -->
+
